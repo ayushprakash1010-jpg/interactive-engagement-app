@@ -19,7 +19,9 @@ import { RateLimitService } from './rate-limit.service';
     QuestionsModule,
     AnalyticsModule,
   ],
+  // ConfigService is available globally (ConfigModule.forRoot({ isGlobal: true }))
+  // so it does not need to be imported here explicitly.
   providers: [RealtimeGateway, RateLimitService],
   exports: [RealtimeGateway, RateLimitService],
 })
-export class RealtimeModule {}
+export class RealtimeModule {}

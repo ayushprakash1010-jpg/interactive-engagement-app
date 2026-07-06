@@ -20,6 +20,7 @@ async function bootstrap(): Promise<void> {
   const config = app.get(ConfigService<Env, true>);
   const webOrigin = config.get('WEB_ORIGIN', { infer: true });
   const port = config.get('PORT', { infer: true });
+  const socketMaxBufferKb = config.get('SOCKET_MAX_BUFFER_KB', { infer: true });
 
   // Security headers. crossOriginResourcePolicy relaxed so the separate web
   // origin can consume API responses (CORS already restricts origins).
@@ -34,7 +35,7 @@ async function bootstrap(): Promise<void> {
 
   // Wire Socket.IO to the Redis adapter for cross-instance broadcasts.
   const redis = app.get(RedisService);
-  const ioAdapter = new RedisIoAdapter(app, redis, webOrigin);
+  const ioAdapter = new RedisIoAdapter(app, redis, webOrigin, socketMaxBufferKb * 1024);
   await ioAdapter.connect();
   app.useWebSocketAdapter(ioAdapter);
 

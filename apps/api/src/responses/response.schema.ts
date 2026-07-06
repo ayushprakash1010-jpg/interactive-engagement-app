@@ -101,3 +101,19 @@ ResponseSchema.index(
     name: 'uniq_survey_question_response_per_participant',
   },
 );
+
+// Sprint 8 — performance indexes for high-volume aggregations.
+
+// Speeds up quiz leaderboard: filters by activityId, only considers correct
+// answers, then sorts/groups — avoids fetching all responses to discard wrong ones.
+ResponseSchema.index(
+  { activityId: 1, isCorrect: 1 },
+  { name: 'idx_response_activityId_isCorrect' },
+);
+
+// Speeds up analytics time-range queries and the archival job's event-scoped
+// response lookups (find all responses for a given event, newest first).
+ResponseSchema.index(
+  { eventId: 1, createdAt: -1 },
+  { name: 'idx_response_eventId_createdAt' },
+);

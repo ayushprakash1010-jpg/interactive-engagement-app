@@ -115,6 +115,13 @@ describe('RealtimeGateway participant count', () => {
     questionsService.findByEvent.mockResolvedValue([]);
     questionsService.reply.mockResolvedValue(null);
 
+    const configService = {
+      get: jest.fn((key: string, defaultValue?: unknown) => {
+        if (key === 'EVENT_MAX_CONNECTIONS') return defaultValue ?? 12000;
+        return defaultValue;
+      }),
+    };
+
     gateway = new RealtimeGateway(
       events as any,
       participants as any,
@@ -124,6 +131,7 @@ describe('RealtimeGateway participant count', () => {
       questionsService as any,
       analyticsService as any,
       rateLimitService as any,
+      configService as any,
     );
 
     emit = jest.fn();

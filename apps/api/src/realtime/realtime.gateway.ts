@@ -1,4 +1,5 @@
 import { Logger, type OnApplicationShutdown } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import {
   ConnectedSocket,
   MessageBody,
@@ -91,6 +92,7 @@ export class RealtimeGateway
   implements OnGatewayInit, OnGatewayConnection, OnGatewayDisconnect, OnApplicationShutdown {
   private readonly logger = new Logger(RealtimeGateway.name);
   private readonly socketState = new Map<string, SocketState>();
+  private readonly eventMaxConnections: number;
 
   constructor(
     private readonly eventsService: EventsService,
@@ -101,7 +103,10 @@ export class RealtimeGateway
     private readonly questionsService: QuestionsService,
     private readonly analyticsService: AnalyticsService,
     private readonly rateLimitService: RateLimitService,
-  ) { }
+    private readonly configService: ConfigService,
+  ) {
+    this.eventMaxConnections = this.configService.get<number>('EVENT_MAX_CONNECTIONS', 12000);
+  }
 
   @WebSocketServer()
   server!: Server;
@@ -217,6 +222,18 @@ export class RealtimeGateway
 
     const event = await this.resolveJoinableEvent(eventCode, client);
     if (!event) {
+      return;
+    }
+
+    // Sprint 8: per-event connection ceiling (DoS guard).
+    const currentCount = await this.getCount(event._id.toString());
+    if (currentCount >= this.eventMaxConnections) {
+      this.logger.warn(
+        `Event ${eventCode} has reached the connection ceiling (${this.eventMaxConnections}). Rejecting new socket.`,
+      );
+      client.emit(ServerEvents.ERROR, {
+        message: 'This event has reached its maximum capacity. Please try again later.',
+      });
       return;
     }
 

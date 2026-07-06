@@ -19,6 +19,18 @@ export const envSchema = z.object({
   // Rate limiting — wired in Sprint 7.
   RATE_LIMIT_WINDOW: z.coerce.number().int().positive().default(60),
   RATE_LIMIT_MAX: z.coerce.number().int().positive().default(100),
+  // Sprint 8 — Horizontal scale & performance.
+  // Safety ceiling for participants per event (pure DoS guard; set far above real usage).
+  EVENT_MAX_CONNECTIONS: z.coerce.number().int().positive().default(12000),
+  // Max Socket.IO incoming frame size in KB (prevents oversized payload OOM).
+  SOCKET_MAX_BUFFER_KB: z.coerce.number().int().positive().default(64),
+  // Archival job — move responses for ended events to cold storage after N days.
+  ARCHIVE_AFTER_DAYS: z.coerce.number().int().positive().default(30),
+  // When true, the archival job logs what it would do but never writes/deletes.
+  ARCHIVE_DRY_RUN: z
+    .string()
+    .transform((v) => v === 'true' || v === '1')
+    .default('false'),
 });
 
 export type Env = z.infer<typeof envSchema>;
