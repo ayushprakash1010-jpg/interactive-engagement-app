@@ -262,7 +262,7 @@ function SettingsDangerCard({
             <CardTitle className="text-base leading-tight text-destructive">{title}</CardTitle>
             {badge}
           </div>
-          <CardDescription className="leading-relaxed text-destructive/80">{description}</CardDescription>
+          <CardDescription className="leading-relaxed text-ink-secondary">{description}</CardDescription>
         </div>
       </CardHeader>
       <CardContent className="space-y-4 p-5">
@@ -476,7 +476,7 @@ export default function SettingsPage() {
                         <span className={cn("block font-semibold", isActive ? "text-brand" : "text-foreground")}>
                           {item.label}
                         </span>
-                        <span className={cn("block text-xs line-clamp-1", isActive ? "text-brand/80" : "text-ink-muted")}>
+                        <span className={cn("block text-xs line-clamp-1", isActive ? "text-brand-subtle-text" : "text-ink-muted")}>
                           {item.description}
                         </span>
                       </span>
