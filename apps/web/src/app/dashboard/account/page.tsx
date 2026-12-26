@@ -227,12 +227,6 @@ export default function AccountPage() {
   }, [events]);
   const maxHeatmapCount = Math.max(...heatmapData.map(d => d.count), 1);
 
-  // Plan limits (for free tier display)
-  const PLAN_LIMITS = { events: 50, sessions: 100 };
-  const planUsage = {
-    events: Math.min(totalEvents, PLAN_LIMITS.events),
-    sessions: Math.min(completedEvents, PLAN_LIMITS.sessions),
-  };
   // The plan and its AI limit come from the API, so they match what is enforced
   const { entitlements } = usePlan();
   const aiUsage = entitlements?.ai;
@@ -594,24 +588,11 @@ export default function AccountPage() {
                   </CardTitle>
                 </div>
                 <Button asChild variant="outline" size="sm" className="h-7 text-xs border-brand/30 text-brand hover:bg-brand/10">
-                  <a href="#">Upgrade</a>
+                  <Link href="/dashboard/billing">Upgrade</Link>
                 </Button>
               </div>
             </CardHeader>
             <CardContent className="space-y-4">
-              {/* Events Usage */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-xs">
-                  <span className="text-ink-secondary font-medium">Events</span>
-                  <span className="font-semibold text-foreground">{planUsage.events} <span className="text-ink-faint font-normal">/ {PLAN_LIMITS.events}</span></span>
-                </div>
-                <div className="h-1.5 rounded-full bg-surface-sunken overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-brand transition-all duration-700"
-                    style={{ width: `${Math.min((planUsage.events / PLAN_LIMITS.events) * 100, 100)}%` }}
-                  />
-                </div>
-              </div>
               {/* AI Usage */}
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs">
@@ -628,21 +609,8 @@ export default function AccountPage() {
                   />
                 </div>
               </div>
-              {/* Sessions Usage */}
-              <div className="space-y-1.5">
-                <div className="flex justify-between text-xs">
-                  <span className="text-ink-secondary font-medium">Completed Sessions</span>
-                  <span className="font-semibold text-foreground">{planUsage.sessions} <span className="text-ink-faint font-normal">/ {PLAN_LIMITS.sessions}</span></span>
-                </div>
-                <div className="h-1.5 rounded-full bg-surface-sunken overflow-hidden">
-                  <div
-                    className="h-full rounded-full bg-success transition-all duration-700"
-                    style={{ width: `${Math.min((planUsage.sessions / PLAN_LIMITS.sessions) * 100, 100)}%` }}
-                  />
-                </div>
-              </div>
               <p className="text-xs text-ink-faint pt-1 border-t border-border/40">
-                Usage resets monthly. <a href="#" className="text-brand hover:underline">View pricing →</a>
+                Usage resets monthly. <Link href="/dashboard/billing" className="text-brand hover:underline">View pricing →</Link>
               </p>
             </CardContent>
           </Card>
