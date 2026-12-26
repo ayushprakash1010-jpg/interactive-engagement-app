@@ -2,7 +2,7 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LandingDemoButton } from '@/components/marketing/landing-video-buttons';
 import { SIGNUP_HREF } from '@/lib/site';
-import { HostDashboard } from './host-dashboard';
+import { HeroStage } from './hero-stage';
 
 export function Hero() {
   return (
@@ -37,7 +37,7 @@ export function Hero() {
           </p>
         </div>
 
-        <HostDashboard />
+        <HeroStage />
       </div>
     </section>
   );

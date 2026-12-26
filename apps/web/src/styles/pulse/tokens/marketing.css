@@ -159,6 +159,56 @@
   animation: landing-ping 1.5s var(--ease-out) 600ms 3 backwards;
 }
 
+/* ---- Hero stage: phone, line, host screen --------------------------- */
+.landing-phone {
+  height: 100%;
+  background: var(--ink-900);
+  box-shadow: var(--shadow-xl);
+}
+.dark .landing-phone { background: #3a5a5b; }
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .landing-phone { background: #3a5a5b; }
+}
+
+.landing-dashboard { --question-height: 44px; --question-step: 52px; }
+@media (min-width: 640px) {
+  .landing-dashboard { margin-left: 84px; }
+  /* Below the header, 104px of the dashboard is behind the phone, plus a 24px gap. */
+  .landing-dashboard-row { padding-inline: 128px 20px; }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .landing-dashboard { --question-height: 48px; --question-step: 56px; }
+}
+.landing-questions { height: calc(var(--question-step) * 2 + var(--question-height)); }
+.landing-question,
+.landing-summary { height: var(--question-height); }
+
+.landing-bar,
+.landing-question {
+  transition: transform var(--dur-scene) var(--ease-out);
+}
+.landing-summary {
+  transition: transform var(--dur-scene) var(--ease-out), opacity var(--dur-base) linear;
+}
+.landing-summary[data-shown='false'] { transform: translateY(calc(100% + 8px)); opacity: 0; }
+
+/* The loop returns to its start unseen: values fade out, reset, and fade back in. */
+.landing-values { transition: opacity 300ms linear; }
+[data-hidden='true'] .landing-values { opacity: 0; }
+[data-hidden='true'] .landing-bar,
+[data-hidden='true'] .landing-question,
+[data-hidden='true'] .landing-summary { transition: none; }
+
+/* One pulse along the line. The dash is a fifth of the path. */
+.landing-signal {
+  stroke-dasharray: 0.2 1.2;
+  stroke-dashoffset: -1.1;
+  animation: landing-signal 900ms cubic-bezier(0.45, 0.05, 0.4, 1);
+}
+@keyframes landing-signal {
+  from { stroke-dashoffset: 0.25; }
+}
+
 /* ---- Entrances ------------------------------------------------------- */
 /* Hero: moves but never fades, so the headline counts as painted at once. */
 .landing-rise {
