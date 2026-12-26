@@ -1,38 +1,29 @@
-'use client';
-
-import { Star, Trophy, BarChart3 } from 'lucide-react';
+import { ChevronUp, Star } from 'lucide-react';
 
 /* ──────────────────────────────────────────────────────────────
- * Mini animated demos shown inside feature cards on hover.
- * Each component is self-contained and CSS-animation driven
- * (no timers, no JS intervals — pure group-hover Tailwind).
+ * Small still previews inside the feature cards. They are always
+ * visible, so touch and keyboard users see them too, and they are
+ * decorative: the card's own title and text carry the meaning.
  * ────────────────────────────────────────────────────────────── */
 
-/* Poll bars demo */
 export function PollDemo() {
   const bars = [
-    { label: 'Strongly agree', pct: 72, color: 'var(--brand)' },
-    { label: 'Agree', pct: 48, color: 'var(--data-3)' },
-    { label: 'Neutral', pct: 18, color: 'var(--data-5)' },
+    { label: 'Yes, fully', percent: 58, color: 'var(--brand)' },
+    { label: 'Mostly', percent: 30, color: 'var(--data-2)' },
+    { label: 'Not yet', percent: 12, color: 'var(--data-3)' },
   ];
   return (
-    <div className="space-y-2">
-      {bars.map((b) => (
-        <div key={b.label}>
-          <div className="mb-0.5 flex justify-between text-[10px] text-ink-muted">
-            <span>{b.label}</span>
-            <span>{b.pct}%</span>
+    <div className="w-full space-y-2.5">
+      {bars.map((bar) => (
+        <div key={bar.label}>
+          <div className="mb-1 flex justify-between text-xs text-ink-secondary">
+            <span>{bar.label}</span>
+            <span className="tabular-nums">{bar.percent}%</span>
           </div>
-          <div className="h-1.5 overflow-hidden rounded-full bg-surface-raised">
+          <div className="h-1.5 overflow-hidden rounded-full bg-surface-offset">
             <div
-              className="h-full rounded-full transition-all duration-700 ease-out group-hover:w-[var(--bar-w)]"
-              style={
-                {
-                  '--bar-w': `${b.pct}%`,
-                  width: 0,
-                  background: b.color,
-                } as React.CSSProperties
-              }
+              className="h-full rounded-full"
+              style={{ width: `${bar.percent}%`, background: bar.color }}
             />
           </div>
         </div>
@@ -41,245 +32,160 @@ export function PollDemo() {
   );
 }
 
-/* Q&A bubbles demo */
 export function QADemo() {
   const questions = [
-    "What\u2019s next on the roadmap?",
-    'Can we get more details on pricing?',
+    { text: 'What changes for my team?', votes: 24 },
+    { text: 'When does this start?', votes: 9 },
   ];
   return (
-    <div className="space-y-2">
-      {questions.map((q, i) => (
+    <div className="w-full space-y-2">
+      {questions.map((question) => (
         <div
-          key={q}
-          className="rounded-md bg-surface-raised px-3 py-2 text-[10px] leading-4 text-ink-muted opacity-0 translate-y-2 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"
-          style={{ transitionDelay: `${i * 80}ms` }}
+          key={question.text}
+          className="flex items-center gap-2.5 rounded-sm border border-border bg-surface-card px-3 py-2 text-xs"
         >
-          <span className="mr-1.5 rounded-full bg-brand-subtle px-1.5 py-0.5 text-[9px] font-bold text-brand">
-            ↑ {12 - i * 5}
+          <span className="inline-flex items-center font-bold tabular-nums text-brand">
+            <ChevronUp className="h-3.5 w-3.5" />
+            {question.votes}
           </span>
-          {q}
+          {question.text}
         </div>
       ))}
     </div>
   );
 }
 
-/* Quiz leaderboard demo */
 export function QuizDemo() {
   const rows = [
-    { name: 'Priya S.', pts: 980, medal: '🥇' },
-    { name: 'Rahul V.', pts: 860, medal: '🥈' },
-    { name: 'Anika M.', pts: 740, medal: '🥉' },
+    { name: 'Priya', points: 2800 },
+    { name: 'Rahul', points: 2450 },
+    { name: 'Anika', points: 2100 },
   ];
   return (
-    <div className="space-y-1.5">
-      {rows.map((r, i) => (
-        <div
-          key={r.name}
-          className="flex items-center justify-between rounded-md bg-surface-raised px-3 py-1.5 text-[10px] opacity-0 translate-x-3 transition-all duration-400 group-hover:opacity-100 group-hover:translate-x-0"
-          style={{ transitionDelay: `${i * 70}ms` }}
+    <ol className="w-full space-y-1.5">
+      {rows.map((row, index) => (
+        <li
+          key={row.name}
+          className={`flex items-center gap-3 rounded-sm px-3 py-1.5 text-xs ${
+            index === 0
+              ? 'bg-brand-subtle font-semibold text-brand-subtle-text'
+              : 'text-ink-secondary'
+          }`}
         >
-          <span>{r.medal} {r.name}</span>
-          <span className="font-mono font-bold">{r.pts}</span>
-        </div>
+          <span className="w-3 tabular-nums">{index + 1}</span>
+          <span className="flex-1">{row.name}</span>
+          <span className="font-mono tabular-nums">{row.points}</span>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
 
-/* Word cloud demo */
 export function WordCloudDemo() {
-  const words = [
-    { text: 'Engaging', size: 'text-sm font-bold', color: 'text-brand' },
-    { text: 'Fun', size: 'text-xs', color: 'text-data-3' },
-    { text: 'Interactive', size: 'text-[10px] font-semibold', color: 'text-ai' },
-    { text: 'Live', size: 'text-sm', color: 'text-data-4' },
-    { text: 'Clear', size: 'text-xs', color: 'text-ink-muted' },
-    { text: 'Fast', size: 'text-[11px] font-bold', color: 'text-brand' },
-  ];
   return (
-    <div className="flex flex-wrap gap-x-3 gap-y-1.5 leading-none">
-      {words.map((w, i) => (
-        <span
-          key={w.text}
-          className={`${w.size} ${w.color} opacity-0 scale-75 transition-all duration-500 group-hover:opacity-100 group-hover:scale-100`}
-          style={{ transitionDelay: `${i * 55}ms` }}
-        >
-          {w.text}
-        </span>
-      ))}
+    <div className="flex w-full flex-wrap items-baseline justify-center gap-x-3 gap-y-1 font-display leading-tight">
+      <span className="text-sm text-ink-muted">curious</span>
+      <span className="text-2xl font-bold text-brand">focused</span>
+      <span className="text-base text-ink-secondary">ready</span>
+      <span className="text-xs text-ink-muted">calm</span>
+      <span className="text-lg font-semibold text-ink-primary">hopeful</span>
+      <span className="text-sm text-ink-secondary">busy</span>
     </div>
   );
 }
 
-/* Feedback stars demo */
 export function FeedbackDemo() {
   return (
-    <div className="space-y-2">
-      <div className="flex gap-1">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <Star
-            key={i}
-            className="h-4 w-4 fill-warning text-warning opacity-0 scale-50 transition-all duration-300 group-hover:opacity-100 group-hover:scale-100"
-            style={{ transitionDelay: `${i * 60}ms` }}
-          />
-        ))}
+    <div className="w-full space-y-3 text-xs text-ink-secondary">
+      <div className="flex items-center justify-between">
+        <span>Overall</span>
+        <span className="flex gap-0.5 text-brand">
+          {[0, 1, 2, 3].map((star) => (
+            <Star key={star} className="h-4 w-4 fill-current" />
+          ))}
+          <Star className="h-4 w-4" />
+        </span>
       </div>
-      <div className="text-[10px] text-ink-muted opacity-0 translate-y-1 transition-all duration-400 delay-300 group-hover:opacity-100 group-hover:translate-y-0">
-        &ldquo;Loved the live format — would attend again!&rdquo;
+      <div className="rounded-sm border border-border bg-surface-card px-3 py-2 text-ink-muted">
+        What should we do differently?
       </div>
     </div>
   );
 }
 
-/* Survey progress demo */
 export function SurveyDemo() {
-  const steps = ['Registration', 'Feedback', 'NPS'];
   return (
-    <div className="space-y-2">
-      <div className="flex items-center gap-1.5">
-        {steps.map((s, i) => (
-          <div key={s} className="flex items-center gap-1.5">
-            <div
-              className="flex h-4 w-4 items-center justify-center rounded-full text-[8px] font-bold text-white transition-all duration-300 group-hover:scale-110"
-              style={{
-                background: 'var(--brand)',
-                transitionDelay: `${i * 100}ms`,
-                opacity: 0,
-                animation: undefined,
-              }}
-            >
-              <span
-                className="opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                style={{ transitionDelay: `${i * 100}ms` }}
-              >
-                ✓
-              </span>
-            </div>
-            {i < steps.length - 1 && (
-              <div className="h-px flex-1 bg-border">
-                <div
-                  className="h-full bg-brand transition-all duration-500 group-hover:w-full"
-                  style={{ width: 0, transitionDelay: `${(i + 1) * 100}ms` }}
-                />
-              </div>
-            )}
-          </div>
-        ))}
+    <div className="w-full text-xs">
+      <div className="flex justify-between text-ink-muted">
+        <span>Question 2 of 4</span>
+        <span>50%</span>
       </div>
-      <div className="text-[10px] text-ink-muted">
-        {steps.map((s, i) => (
+      <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-surface-offset">
+        <div className="h-full w-1/2 rounded-full bg-brand" />
+      </div>
+      <div className="mt-3 flex gap-2">
+        <span className="rounded-full bg-brand-subtle px-3 py-1 font-semibold text-brand-subtle-text">
+          In person
+        </span>
+        <span className="rounded-full border border-border px-3 py-1 text-ink-secondary">
+          Remote
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export function AnalyticsDemo() {
+  return (
+    <div className="w-full">
+      <svg viewBox="0 0 240 64" className="h-16 w-full" preserveAspectRatio="none">
+        <path
+          d="M0 52 C28 50 34 30 60 32 S96 48 120 30 S160 8 184 14 S222 34 240 26 V64 H0 Z"
+          fill="var(--brand-subtle)"
+        />
+        <path
+          d="M0 52 C28 50 34 30 60 32 S96 48 120 30 S160 8 184 14 S222 34 240 26"
+          fill="none"
+          stroke="var(--brand)"
+          strokeWidth="2"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+      <div className="mt-1 text-xs text-ink-muted">Responses per minute</div>
+    </div>
+  );
+}
+
+export function AIAgendaDemo() {
+  const items = ['Opening word cloud', 'Priorities poll', 'Live Q&A', 'Closing feedback'];
+  return (
+    <ul className="grid w-full grid-cols-2 gap-2 text-xs">
+      {items.map((item) => (
+        <li
+          key={item}
+          className="rounded-sm border border-ai-border bg-ai-subtle px-2.5 py-2 text-ai-subtle-text"
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function JoinDemo() {
+  return (
+    <div className="w-full text-center">
+      <div className="text-xs text-ink-muted">Enter the code on the screen</div>
+      <div className="mt-2 flex justify-center gap-1.5 font-mono text-base font-bold">
+        {['Q', 'Z', '7', 'K', '2', 'P'].map((character) => (
           <span
-            key={s}
-            className="opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-            style={{ transitionDelay: `${i * 100}ms`, marginRight: i < steps.length - 1 ? '1.5rem' : 0 }}
+            key={character}
+            className="flex h-9 w-7 items-center justify-center rounded-sm border border-border bg-surface-card"
           >
-            {s}
+            {character}
           </span>
         ))}
       </div>
     </div>
   );
 }
-
-/* Analytics sparkline demo */
-export function AnalyticsDemo() {
-  // A simple SVG polyline sparkline
-  const points = '0,28 10,22 20,24 30,14 40,16 50,8 60,10 70,4 80,6';
-  return (
-    <div>
-      <svg
-        viewBox="0 0 80 32"
-        className="h-8 w-full overflow-visible"
-        aria-hidden="true"
-      >
-        <defs>
-          <linearGradient id="spark-grad" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="var(--brand)" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="var(--brand)" stopOpacity="1" />
-          </linearGradient>
-        </defs>
-        <polyline
-          points={points}
-          fill="none"
-          stroke="url(#spark-grad)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="transition-all duration-700"
-          style={{
-            strokeDasharray: 200,
-            strokeDashoffset: 200,
-          }}
-        />
-        {/* JS-free trick: CSS group-hover via Tailwind won't work on SVG stroke-dashoffset,
-            so we use the group class on the parent and a CSS variable + keyframe instead.
-            We apply a class that the group-hover triggers. */}
-      </svg>
-      <div className="mt-1 flex justify-between text-[9px] text-ink-muted">
-        <span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span>
-      </div>
-    </div>
-  );
-}
-
-/* AI Agenda Builder demo */
-export function AIAgendaDemo() {
-  const items = [
-    'Opening poll — team energy check',
-    'Live Q&A — product roadmap',
-    'Closing word cloud — one word',
-  ];
-  return (
-    <div className="space-y-1.5">
-      <div className="flex items-center gap-1.5 mb-2">
-        <div className="h-1.5 w-1.5 rounded-full bg-fuchsia-400 animate-pulse" />
-        <span className="text-[9px] font-semibold uppercase tracking-wider text-fuchsia-400">AI drafting…</span>
-      </div>
-      {items.map((item, i) => (
-        <div
-          key={item}
-          className="flex items-center gap-2 rounded-md bg-surface-raised px-2.5 py-1.5 text-[10px] opacity-0 translate-y-1 transition-all duration-500 group-hover:opacity-100 group-hover:translate-y-0"
-          style={{ transitionDelay: `${i * 90}ms` }}
-        >
-          <span className="text-fuchsia-400">✦</span>
-          <span className="text-ink-muted">{item}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-/* QR Code Join demo */
-export function QRJoinDemo() {
-  // 5×5 pixel QR pattern (decorative, not scannable)
-  const cells = [
-    1,1,1,1,1,
-    1,0,0,0,1,
-    1,0,1,0,1,
-    1,0,0,0,1,
-    1,1,1,1,1,
-  ];
-  return (
-    <div className="flex items-center gap-4">
-      {/* Mini QR grid */}
-      <div className="grid grid-cols-5 gap-0.5 opacity-0 scale-90 transition-all duration-500 group-hover:opacity-100 group-hover:scale-100">
-        {cells.map((c, i) => (
-          <div
-            key={i}
-            className={`h-3 w-3 rounded-[2px] transition-all duration-300 ${c ? 'bg-cyan-400' : 'bg-surface-raised'}`}
-            style={{ transitionDelay: `${i * 15}ms` }}
-          />
-        ))}
-      </div>
-      {/* Join code */}
-      <div className="opacity-0 translate-x-2 transition-all duration-500 delay-200 group-hover:opacity-100 group-hover:translate-x-0">
-        <div className="text-[9px] font-medium text-ink-muted mb-1">Join code</div>
-        <div className="font-mono text-base font-bold tracking-[0.25em] text-cyan-400">QZ7K2P</div>
-        <div className="text-[9px] text-ink-muted mt-0.5">No app · No account</div>
-      </div>
-    </div>
-  );
-}
-

@@ -1,0 +1,230 @@
+/* ============================================================
+ * Pulse — Landing page scope
+ *
+ * Everything here applies only inside `.pulse-landing` (the wrapper in
+ * app/page.tsx), so the dashboard, join and projector screens keep their own
+ * colours. Nothing in this file may rely on Tailwind's `token/15` opacity
+ * classes: tints are written out with color-mix() instead.
+ * ============================================================ */
+
+.pulse-landing {
+  --landing-h1: clamp(2.5rem, 1.55rem + 3.9vw, 4rem);        /* 40 to 64 */
+  --landing-h2: clamp(1.75rem, 1.45rem + 1.3vw, 2.5rem);     /* 28 to 40 */
+  --landing-section: clamp(4rem, 2.8rem + 5vw, 7rem);        /* 64 to 112 */
+
+  --text-faint: var(--ink-700);  /* sand-500 is too light for small text */
+  --text-on-ai: var(--white);
+
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+/* ---- Dark palette: ink and teal rather than cold slate --------------
+   Declared twice, like colors.css: once for the explicit choice and once for
+   "follow my system", which has to work before any script runs. */
+.dark .pulse-landing {
+  --surface-canvas:  #0a1718;
+  --surface-card:    #132628;
+  --surface-raised:  #0f1f21;
+  --surface-sunken:  #0c1b1d;
+  --surface-offset:  #1b3235;
+  --surface-inverse: #f5f3ee;
+
+  --text-primary:   #f5f3ee;
+  --text-secondary: #d3dddb;
+  --text-muted:     #9fb3b1;
+  --text-faint:     #9fb3b1;
+  --text-on-brand:  #04292c;
+  --text-on-ai:     #1d1230;
+  --text-link:      #6fd0d3;
+
+  --border-subtle:  #1b3235;
+  --border-default: #24403f;
+  --border-strong:  #3a5a5b;
+  --divider:        #1b3235;
+  --ring-focus:     #6fd0d3;
+
+  --brand:             #6fd0d3;
+  --brand-hover:       #8bdcdf;
+  --brand-active:      #a8e6e8;
+  --brand-subtle:      #11373a;
+  --brand-subtle-text: #a8e6e8;
+
+  --ai:             #c9b0f5;
+  --ai-hover:       #d8c6f8;
+  --ai-subtle:      #241a38;
+  --ai-subtle-text: #e2d3f5;
+  --ai-border:      #4b3a6b;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .pulse-landing {
+    --surface-canvas:  #0a1718;
+    --surface-card:    #132628;
+    --surface-raised:  #0f1f21;
+    --surface-sunken:  #0c1b1d;
+    --surface-offset:  #1b3235;
+    --surface-inverse: #f5f3ee;
+
+    --text-primary:   #f5f3ee;
+    --text-secondary: #d3dddb;
+    --text-muted:     #9fb3b1;
+    --text-faint:     #9fb3b1;
+    --text-on-brand:  #04292c;
+    --text-on-ai:     #1d1230;
+    --text-link:      #6fd0d3;
+
+    --border-subtle:  #1b3235;
+    --border-default: #24403f;
+    --border-strong:  #3a5a5b;
+    --divider:        #1b3235;
+    --ring-focus:     #6fd0d3;
+
+    --brand:             #6fd0d3;
+    --brand-hover:       #8bdcdf;
+    --brand-active:      #a8e6e8;
+    --brand-subtle:      #11373a;
+    --brand-subtle-text: #a8e6e8;
+
+    --ai:             #c9b0f5;
+    --ai-hover:       #d8c6f8;
+    --ai-subtle:      #241a38;
+    --ai-subtle-text: #e2d3f5;
+    --ai-border:      #4b3a6b;
+  }
+
+  /* The page behind the wrapper, visible when scrolling past either end. */
+  :root[data-theme='system'] body:has(.pulse-landing) { background: #0a1718; }
+}
+.dark body:has(.pulse-landing) { background: #0a1718; }
+
+/* The closing band is dark in both themes, so its button is always the bright one. */
+.pulse-landing .pulse-stage {
+  --brand:         #6fd0d3;
+  --brand-hover:   #8bdcdf;
+  --brand-active:  #a8e6e8;
+  --text-on-brand: #04292c;
+  --ring-focus:    #6fd0d3;
+}
+
+/* The AI composer hard-codes white text, which fails on the light iris used in dark mode. */
+.pulse-landing button.bg-ai:not(:disabled) { color: var(--text-on-ai); }
+
+/* Its sparkle icon also pulses for as long as the page is open. */
+.pulse-landing .animate-pulse { animation: none; }
+
+/* ---- Type and rhythm ------------------------------------------------ */
+.landing-h1 {
+  font-size: var(--landing-h1);
+  line-height: 1.02;
+  letter-spacing: var(--tracking-tighter);
+}
+.landing-h2 {
+  font-size: var(--landing-h2);
+  line-height: 1.12;
+}
+.landing-section {
+  padding-block: var(--landing-section);
+}
+
+/* ---- Header: clear over the hero, solid once the page moves --------- */
+.landing-header {
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--dur-base) var(--ease-standard),
+    border-color var(--dur-base) var(--ease-standard);
+}
+.landing-header[data-solid='true'] {
+  background: var(--surface-canvas);
+  border-color: var(--border-default);
+}
+
+/* ---- The full stop in the headline: the product's live dot ---------- */
+.landing-dot {
+  position: relative;
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.07em;
+  border-radius: var(--radius-full);
+  background: var(--live);
+}
+.landing-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--live);
+  /* Three beats, then still: nothing on the page moves for more than 5 seconds. */
+  animation: landing-ping 1.5s var(--ease-out) 600ms 3 backwards;
+}
+
+/* ---- Entrances ------------------------------------------------------- */
+/* Hero: moves but never fades, so the headline counts as painted at once. */
+.landing-rise {
+  animation: landing-rise var(--dur-slow) var(--ease-out) backwards;
+}
+
+/* Below the fold: motion/reveal.tsx adds data-reveal, and only to content that
+   is still off screen. Without scripts the attribute never appears. */
+[data-reveal='pending']:not([data-stagger]),
+[data-reveal='pending'][data-stagger] > * {
+  opacity: 0;
+}
+[data-reveal='in']:not([data-stagger]),
+[data-reveal='in'][data-stagger] > * {
+  animation: landing-reveal var(--dur-scene) var(--ease-out) backwards;
+}
+[data-stagger] > :nth-child(2) { animation-delay: 60ms; }
+[data-stagger] > :nth-child(3) { animation-delay: 120ms; }
+[data-stagger] > :nth-child(4) { animation-delay: 180ms; }
+[data-stagger] > :nth-child(5) { animation-delay: 240ms; }
+[data-stagger] > :nth-child(6) { animation-delay: 300ms; }
+[data-stagger] > :nth-child(n + 7) { animation-delay: 360ms; }
+
+.landing-panel-in {
+  animation: landing-reveal var(--dur-slow) var(--ease-out);
+}
+
+/* FAQ: the row grows to its content, so long answers are never cut off. */
+.landing-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dur-base) var(--ease-standard),
+    visibility 0s var(--dur-base);
+}
+.landing-faq-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows var(--dur-base) var(--ease-standard);
+}
+.landing-faq-panel > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@keyframes landing-ping {
+  from { transform: scale(1); opacity: 0.7; }
+  to   { transform: scale(3.2); opacity: 0; }
+}
+@keyframes landing-rise {
+  from { transform: translateY(12px); }
+}
+@keyframes landing-reveal {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-landing *,
+  .pulse-landing *::before,
+  .pulse-landing *::after {
+    animation: none !important;
+  }
+  [data-reveal] { opacity: 1; }
+}
+@media print {
+  [data-reveal],
+  [data-reveal] > * { opacity: 1 !important; animation: none !important; }
+}

@@ -11,7 +11,7 @@ const themeLabels: Record<Theme, string> = {
   system: 'System',
 };
 
-export function ThemeToggle() {
+export function ThemeToggle({ iconOnly = false }: { iconOnly?: boolean }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
   const currentIndex = Math.max(themeOrder.indexOf(theme), 0);
   const nextTheme =
@@ -24,13 +24,13 @@ export function ThemeToggle() {
       type="button"
       variant="ghost"
       size="sm"
-      className="h-9 px-2.5"
+      className={iconOnly ? 'h-11 w-11 px-0' : 'h-9 px-2.5'}
       aria-label={`Theme: ${themeLabels[theme]}. Switch to ${themeLabels[nextTheme]}.`}
       title={`Theme: ${themeLabels[theme]}`}
       onClick={() => setTheme(nextTheme)}
     >
       <Icon className="h-4 w-4" aria-hidden="true" />
-      <span className="hidden sm:inline">{themeLabels[theme]}</span>
+      {iconOnly ? null : <span className="hidden sm:inline">{themeLabels[theme]}</span>}
     </Button>
   );
 }
