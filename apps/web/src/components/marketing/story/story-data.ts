@@ -11,7 +11,7 @@ export interface View {
   beats: readonly [Beat, Beat, Beat];
 }
 
-export const BEAT_MS = 6800;
+export const BEAT_MS = 3800;
 
 /** One anonymous question, seen from three sides: a problem, a change and a payoff each. */
 export const VIEWS: readonly View[] = [
@@ -36,7 +36,7 @@ export const VIEWS: readonly View[] = [
   },
   {
     id: 'daniel',
-    name: 'Daniel',
+    name: 'Ayush',
     role: 'Host',
     beats: [
       {
