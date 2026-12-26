@@ -49,7 +49,7 @@ export function StepsFlow() {
       <StepsLine className="steps-track" />
       <StepsLine className="steps-ink" />
 
-      <ol className="grid gap-12 md:grid-cols-3 md:gap-8">
+      <ol className="grid grid-cols-1 gap-12 md:grid-cols-3 md:gap-8">
         {STEPS.map(({ title, body, video, Scene, at }, index) => {
           const reached = drawn >= at;
           return (
@@ -185,15 +185,16 @@ function CreateScene() {
   );
 }
 
+/** On phones the code and QR shrink with the screen, so enlarged text still fits beside them. */
 function ShareScene() {
   return (
-    <div className="flex h-full items-center justify-center gap-6 max-[359px]:gap-3 md:gap-4 lg:gap-6">
-      <span className="steps-item flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-brand-subtle text-brand max-[359px]:h-14 max-[359px]:w-14 md:h-16 md:w-16 lg:h-24 lg:w-24">
+    <div className="flex h-full items-center justify-center gap-[min(1.5rem,4vw)] md:gap-4 lg:gap-6">
+      <span className="steps-item flex h-[min(6rem,57vw_-_126px)] w-[min(6rem,57vw_-_126px)] shrink-0 items-center justify-center rounded-lg bg-brand-subtle text-brand md:h-16 md:w-16 lg:h-24 lg:w-24">
         <QrCode className="h-2/3 w-2/3" strokeWidth={1.5} />
       </span>
       <span className="steps-item">
         <span className="block text-xs text-ink-muted">or enter the code</span>
-        <span className="mt-1 block font-mono text-2xl font-bold tracking-[0.14em] max-[359px]:text-base md:text-lg lg:text-2xl">
+        <span className="mt-1 block font-mono text-[length:min(1.5rem,11.4vw_-_20.5px)] font-bold tracking-[0.14em] md:text-lg lg:text-2xl">
           QZ7K2P
         </span>
       </span>
