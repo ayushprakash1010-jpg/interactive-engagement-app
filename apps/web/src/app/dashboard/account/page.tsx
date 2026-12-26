@@ -45,6 +45,7 @@ import {
 } from '@/components/ui';
 import { useAuth } from '@/lib/use-auth';
 import { useEvents } from '@/lib/use-events';
+import { usePlan } from '@/lib/use-plan';
 import { useNotifications } from '@/lib/notification-store';
 import { useCommandPalette, openCommandPalette } from '@/lib/command-palette-store';
 import { useTheme } from '@/lib/theme';
@@ -227,12 +228,14 @@ export default function AccountPage() {
   const maxHeatmapCount = Math.max(...heatmapData.map(d => d.count), 1);
 
   // Plan limits (for free tier display)
-  const PLAN_LIMITS = { events: 50, aiGenerations: 30, sessions: 100 };
+  const PLAN_LIMITS = { events: 50, sessions: 100 };
   const planUsage = {
     events: Math.min(totalEvents, PLAN_LIMITS.events),
-    aiGenerations: Math.min(aiGenerations, PLAN_LIMITS.aiGenerations),
     sessions: Math.min(completedEvents, PLAN_LIMITS.sessions),
   };
+  // The plan and its AI limit come from the API, so they match what is enforced
+  const { entitlements } = usePlan();
+  const aiUsage = entitlements?.ai;
 
   // Export data handler
   const [exporting, setExporting] = React.useState(false);
@@ -586,7 +589,9 @@ export default function AccountPage() {
                   <span className="flex h-7 w-7 items-center justify-center rounded-md bg-brand-subtle ring-1 ring-brand/20">
                     <Zap className="h-3.5 w-3.5 text-brand" />
                   </span>
-                  <CardTitle className="text-base">Free Plan</CardTitle>
+                  <CardTitle className="text-base">
+                    {entitlements ? `${entitlements.planDisplayName} Plan` : 'Your Plan'}
+                  </CardTitle>
                 </div>
                 <Button asChild variant="outline" size="sm" className="h-7 text-xs border-brand/30 text-brand hover:bg-brand/10">
                   <a href="#">Upgrade</a>
@@ -607,19 +612,19 @@ export default function AccountPage() {
                   />
                 </div>
               </div>
-              {/* AI Generations Usage */}
+              {/* AI Usage */}
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs">
-                  <span className="text-ink-secondary font-medium">AI Generations</span>
-                  <span className="font-semibold text-foreground">{planUsage.aiGenerations} <span className="text-ink-faint font-normal">/ {PLAN_LIMITS.aiGenerations}</span></span>
+                  <span className="text-ink-secondary font-medium">AI requests this month</span>
+                  <span className="font-semibold text-foreground">{aiUsage?.used ?? '—'} <span className="text-ink-faint font-normal">/ {aiUsage ? (aiUsage.limit ?? 'Unlimited') : '—'}</span></span>
                 </div>
                 <div className="h-1.5 rounded-full bg-surface-sunken overflow-hidden">
                   <div
                     className={cn(
                       'h-full rounded-full transition-all duration-700',
-                      planUsage.aiGenerations / PLAN_LIMITS.aiGenerations > 0.8 ? 'bg-warning' : 'bg-ai',
+                      (aiUsage?.percent ?? 0) > 80 ? 'bg-warning' : 'bg-ai',
                     )}
-                    style={{ width: `${Math.min((planUsage.aiGenerations / PLAN_LIMITS.aiGenerations) * 100, 100)}%` }}
+                    style={{ width: `${aiUsage?.percent ?? 0}%` }}
                   />
                 </div>
               </div>
