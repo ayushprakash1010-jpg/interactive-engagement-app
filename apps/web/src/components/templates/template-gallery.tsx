@@ -44,11 +44,7 @@ interface TemplateGalleryProps {
   creatingTemplateId: string | null;
 }
 
-const CATEGORIES = [
-  'All',
-  'Popular',
-  'Favorites',
-  'Recently Used',
+const TOPICS = [
   'Meetings',
   'Project Management',
   'Business',
@@ -68,6 +64,15 @@ const CATEGORIES = [
   'Community',
   'Fun',
   'Seasonal'
+];
+
+const CATEGORIES = [
+  'All',
+  'Popular',
+  'Favorites',
+  'Recently Used',
+  // A topic shows up once it has a template to offer
+  ...TOPICS.filter((topic) => EVENT_TEMPLATES.some((t) => t.categories.includes(topic))),
 ];
 
 function ActivityPreview({ activity }: { activity: any }) {

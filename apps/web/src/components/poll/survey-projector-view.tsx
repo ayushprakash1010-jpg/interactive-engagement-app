@@ -2,6 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query';
 import { publicApiFetch } from '@/lib/events-api';
+import { JOIN_ADDRESS } from '@/lib/join-address';
 import { SurfacePanel, EmptyState } from '@/components/ui';
 import { LiveDot } from '@/components/pulse';
 import type { Activity, SurveyConfig } from '@/hooks/use-activities';
@@ -91,7 +92,7 @@ export function SurveyProjectorView({ activity, eventCode }: SurveyProjectorView
         {isLive && (
           <div className="mt-8 text-center">
             <p className="text-lg text-ink-secondary">
-              Join at <span className="font-semibold text-foreground">pulse.app</span> and enter code{' '}
+              Join at <span className="font-semibold text-foreground">{JOIN_ADDRESS}</span> and enter code{' '}
               <span className="font-mono font-bold text-foreground">{eventCode}</span>
             </p>
           </div>
