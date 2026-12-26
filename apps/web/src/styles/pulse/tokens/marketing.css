@@ -113,6 +113,12 @@
 /* Its sparkle icon also pulses for as long as the page is open. */
 .pulse-landing .animate-pulse { animation: none; }
 
+/* Changing theme crossfades every element on the page (see globals.css). The
+   drawings here have hundreds of shapes, so they switch at once instead. */
+:root.theme-transitioning .pulse-landing svg,
+:root.theme-transitioning .pulse-landing svg *,
+:root.theme-transitioning .pulse-landing [aria-hidden='true'] * { transition: none; }
+
 /* ---- Type and rhythm ------------------------------------------------ */
 .landing-h1 {
   font-size: var(--landing-h1);
