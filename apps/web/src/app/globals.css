@@ -13,6 +13,7 @@
 @import '../styles/pulse/tokens/motion.css';
 @import '../styles/pulse/tokens/marketing.css';
 @import '../styles/pulse/tokens/marketing-story.css';
+@import '../styles/pulse/tokens/marketing-sections.css';
 
 @tailwind base;
 @tailwind components;

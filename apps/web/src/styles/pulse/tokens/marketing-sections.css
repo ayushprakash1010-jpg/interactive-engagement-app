@@ -1,0 +1,45 @@
+/* ============================================================
+ * Pulse — Landing page: moving parts of the sections below the hero
+ * ============================================================ */
+
+/* ---- Feature previews ------------------------------------------------ */
+.preview-move { transition: transform var(--dur-scene) var(--ease-out); }
+.preview-bar-quiet { background: color-mix(in srgb, var(--brand) 38%, var(--surface-card)); }
+.preview-timer { transition: transform var(--dur-base) var(--ease-standard); }
+.preview-timer[data-running='true'] {
+  transform: translateX(-100%);
+  transition: transform 1500ms linear;
+}
+.preview-word {
+  transition:
+    transform var(--dur-scene) var(--ease-out),
+    opacity var(--dur-base) linear;
+}
+.preview-panel {
+  grid-area: 1 / 1;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-base) linear;
+}
+.preview-panel[data-shown='false'] {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+.preview-panel + .preview-panel[data-shown='false'] { transform: translateX(16px); }
+.preview-chart {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1200ms var(--ease-standard);
+}
+.preview-chart[data-shown='false'] {
+  clip-path: inset(0 100% 0 0);
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-landing :is(
+    .preview-move, .preview-timer, .preview-word, .preview-panel, .preview-chart,
+    .steps-ink, .steps-item, .steps-bar, .agenda-item, .hub-branch, .hub-row,
+    .landing-toggle, .landing-faq-panel, .landing-faq-panel p, .landing-faq-chevron
+  ),
+  .pulse-landing .hub::after { transition: none !important; }
+}

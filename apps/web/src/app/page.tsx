@@ -1,31 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BarChart3,
-  ClipboardList,
-  Cloud,
-  LineChart,
-  MessagesSquare,
-  QrCode,
-  Sparkles,
-  Star,
-  Trophy,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { AIBadge } from '@/components/pulse';
 import { Button } from '@/components/ui/button';
 import { AIShowcase } from '@/components/marketing/ai-showcase';
-import {
-  AIAgendaDemo,
-  AnalyticsDemo,
-  FeedbackDemo,
-  JoinDemo,
-  PollDemo,
-  QADemo,
-  QuizDemo,
-  SurveyDemo,
-  WordCloudDemo,
-} from '@/components/marketing/feature-demos';
+import { FeatureBento } from '@/components/marketing/features/feature-bento';
 import { Hero } from '@/components/marketing/hero/hero';
 import { LandingFaq } from '@/components/marketing/landing-faq';
 import {
@@ -41,7 +20,6 @@ import { SiteFooter } from '@/components/marketing/site-footer';
 import { SiteHeader } from '@/components/marketing/site-header';
 import { StoryCarousel } from '@/components/marketing/story/story-carousel';
 import { SIGNUP_HREF } from '@/lib/site';
-import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: { absolute: 'Pulse: live polls, Q&A and quizzes for meetings and events' },
@@ -49,64 +27,6 @@ export const metadata: Metadata = {
     'Ask a question and everyone answers from their phone. Live polls, Q&A, quizzes, word clouds and surveys for all-hands, webinars, training and classrooms.',
   alternates: { canonical: '/' },
 };
-
-const FEATURES = [
-  {
-    icon: BarChart3,
-    title: 'Live polls',
-    body: 'Single choice, multiple choice, ratings and open text. Results move as votes arrive.',
-    Demo: PollDemo,
-  },
-  {
-    icon: MessagesSquare,
-    title: 'Anonymous Q&A',
-    body: 'People ask and upvote. You approve, answer or dismiss from one queue.',
-    Demo: QADemo,
-  },
-  {
-    icon: Trophy,
-    title: 'Quizzes',
-    body: 'Timed questions, points and a live leaderboard.',
-    Demo: QuizDemo,
-  },
-  {
-    icon: Cloud,
-    title: 'Word clouds',
-    body: 'Ask for a word and watch the common answers grow on the big screen.',
-    Demo: WordCloudDemo,
-  },
-  {
-    icon: Star,
-    title: 'Feedback forms',
-    body: 'Collect ratings and comments before people leave the room.',
-    Demo: FeedbackDemo,
-  },
-  {
-    icon: ClipboardList,
-    title: 'Surveys',
-    body: 'Several questions in one go, for sign-ups, follow-ups and audience profiles.',
-    Demo: SurveyDemo,
-  },
-  {
-    icon: LineChart,
-    title: 'Analytics and reports',
-    body: 'Participation, a response timeline and a breakdown of every activity. CSV and PDF exports on paid plans.',
-    Demo: AnalyticsDemo,
-  },
-  {
-    icon: QrCode,
-    title: 'Join by code or QR',
-    body: 'A 6-character code in any browser. No app and no account.',
-    Demo: JoinDemo,
-  },
-  {
-    icon: Sparkles,
-    title: 'AI session drafts',
-    body: 'Describe the session and get a first agenda to edit.',
-    Demo: AIAgendaDemo,
-    ai: true,
-  },
-];
 
 const STEPS = [
   {
@@ -147,29 +67,7 @@ export default function LandingPage() {
               />
             </Reveal>
 
-            <Reveal stagger className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {FEATURES.map(({ icon: Icon, title, body, Demo, ai }) => (
-                <div
-                  key={title}
-                  className="flex flex-col rounded-xl border border-border bg-surface-card p-6"
-                >
-                  <div className="flex items-center gap-3">
-                    <Icon
-                      className={cn('h-5 w-5 shrink-0', ai ? 'text-ai' : 'text-brand')}
-                      aria-hidden="true"
-                    />
-                    <h3 className="text-lg font-semibold">{title}</h3>
-                  </div>
-                  <p className="mt-2 flex-1 text-ink-muted">{body}</p>
-                  <div
-                    aria-hidden="true"
-                    className="mt-5 flex min-h-32 items-center rounded-lg bg-surface-raised p-4"
-                  >
-                    <Demo />
-                  </div>
-                </div>
-              ))}
-            </Reveal>
+            <FeatureBento />
           </div>
         </section>
 
