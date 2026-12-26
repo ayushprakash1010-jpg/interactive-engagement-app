@@ -18,7 +18,7 @@ import {
   Crown,
   Star,
 } from 'lucide-react';
-import { SALES_EMAIL } from '@/lib/site';
+import { SALES_EMAIL, SALES_HREF } from '@/lib/site';
 import { usePlan } from '@/lib/use-plan';
 import { UsageMeter } from '@/components/ui/usage-meter';
 import { cn } from '@/lib/utils';
@@ -330,7 +330,7 @@ export default function BillingPage() {
                     </div>
                   ) : plan.key === 'enterprise' ? (
                     <a
-                      href="mailto:hello@pulse.app?subject=Enterprise Plan Inquiry"
+                      href={SALES_HREF}
                       className={cn(
                         'block w-full py-2.5 rounded-xl text-center text-sm font-semibold text-white transition-all',
                         'bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-90 hover:scale-[1.01]',

@@ -16,6 +16,7 @@ import {
   Cloud,
 } from 'lucide-react';
 import { usePoll } from '@/hooks/use-poll';
+import { JOIN_ADDRESS } from '@/lib/join-address';
 import { useEvent, useEventQr } from '@/lib/use-events';
 import { useEventRealtime } from '@/lib/use-event-realtime';
 import { PollResultsChart } from '@/components/poll/poll-results-chart';
@@ -125,7 +126,7 @@ function IdleScreen({
               <p className="text-xl font-semibold text-foreground">
                 {joinUrl
                   ? new URL(joinUrl).host
-                  : 'pulse.app/join'}
+                  : JOIN_ADDRESS}
               </p>
             </div>
             <div className="space-y-1 text-center">

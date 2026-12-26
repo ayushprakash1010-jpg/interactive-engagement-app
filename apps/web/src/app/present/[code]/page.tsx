@@ -8,6 +8,7 @@ import { QuizProjectorView } from '@/components/projector/quiz-projector-view';
 import { WordCloudProjectorView } from '@/components/projector/wordcloud-projector-view';
 import { SurveyProjectorView } from '@/components/poll/survey-projector-view';
 import { EmptyState, SurfacePanel } from '@/components/ui';
+import { JOIN_ADDRESS } from '@/lib/join-address';
 import { useEventRealtime } from '@/lib/use-event-realtime';
 import { usePoll } from '@/hooks/use-poll';
 import { PollResultsChart } from '@/components/poll/poll-results-chart';
@@ -82,7 +83,7 @@ export default function PresenterPage() {
           <div className="hidden h-10 w-px bg-border sm:block" />
           <div className="hidden flex-col leading-tight sm:flex">
             <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              Join at pulse.app
+              Join at <span className="normal-case">{JOIN_ADDRESS}</span>
             </span>
             <JoinCode code={code} size="lg" inverse />
           </div>
