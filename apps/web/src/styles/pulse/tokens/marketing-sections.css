@@ -35,6 +35,32 @@
   transition: none;
 }
 
+/* ---- Three steps: one line, drawn by scrolling ------------------------ */
+.steps-track { stroke: var(--border-strong); stroke-width: 2px; }
+.steps-ink {
+  stroke: var(--brand);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  clip-path: inset(0 calc(100% - var(--drawn) * 100%) 0 0);
+  transition: clip-path 160ms linear;
+}
+@media (max-width: 767px) {
+  .steps-ink { clip-path: inset(0 0 calc(100% - var(--drawn) * 100%) 0); }
+}
+.steps-item {
+  transition:
+    transform var(--dur-scene) var(--ease-out),
+    opacity var(--dur-slow) linear;
+}
+.steps-item:nth-child(2) { transition-delay: 120ms; }
+.steps-item:nth-child(3) { transition-delay: 240ms; }
+.steps-bar {
+  transform: translateX(var(--rest));
+  transition: transform 900ms var(--ease-out) 120ms;
+}
+[data-reached='false'] .steps-item { opacity: 0; transform: translateY(12px); }
+[data-reached='false'] .steps-bar { transform: translateX(-100%); }
+
 @media (prefers-reduced-motion: reduce) {
   .pulse-landing :is(
     .preview-move, .preview-timer, .preview-word, .preview-panel, .preview-chart,

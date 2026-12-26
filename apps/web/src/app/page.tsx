@@ -13,11 +13,11 @@ import {
 } from '@/components/marketing/landing-integrations';
 import { LandingPricing } from '@/components/marketing/landing-pricing';
 import { LandingUseCases } from '@/components/marketing/landing-use-cases';
-import { StepDemoLink } from '@/components/marketing/landing-video-buttons';
 import { Reveal } from '@/components/marketing/motion/reveal';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SiteFooter } from '@/components/marketing/site-footer';
 import { SiteHeader } from '@/components/marketing/site-header';
+import { StepsFlow } from '@/components/marketing/steps-flow';
 import { StoryCarousel } from '@/components/marketing/story/story-carousel';
 import { SIGNUP_HREF } from '@/lib/site';
 
@@ -27,24 +27,6 @@ export const metadata: Metadata = {
     'Ask a question and everyone answers from their phone. Live polls, Q&A, quizzes, word clouds and surveys for all-hands, webinars, training and classrooms.',
   alternates: { canonical: '/' },
 };
-
-const STEPS = [
-  {
-    title: 'Create an event',
-    body: 'Add polls, quizzes and questions yourself, or start from an AI draft and edit it.',
-    video: <StepDemoLink videoId="create-event" />,
-  },
-  {
-    title: 'Share the code or QR',
-    body: 'Put it on your first slide or paste the link in chat. People join in their browser.',
-    video: <StepDemoLink videoId="getting-started" label="Watch the overview" />,
-  },
-  {
-    title: 'Go live',
-    body: 'Launch one activity at a time. Answers appear on your screen and on the projector.',
-    video: <StepDemoLink videoId="live-poll" />,
-  },
-];
 
 export default function LandingPage() {
   return (
@@ -100,23 +82,7 @@ export default function LandingPage() {
               <SectionHeading eyebrow="How it works" title="Live in three steps" />
             </Reveal>
 
-            <Reveal>
-              <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
-                {STEPS.map((step, index) => (
-                  <li
-                    key={step.title}
-                    className="flex flex-col border-t-2 border-[var(--border-strong)] pt-6"
-                  >
-                    <span className="font-display text-4xl font-bold leading-none text-brand">
-                      {index + 1}
-                    </span>
-                    <h3 className="mt-4 text-xl font-semibold">{step.title}</h3>
-                    <p className="mt-2 max-w-sm text-ink-muted">{step.body}</p>
-                    {step.video}
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
+            <StepsFlow />
           </div>
         </section>
 
