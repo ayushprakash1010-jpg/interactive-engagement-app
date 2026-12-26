@@ -10,7 +10,7 @@ import { SectionHeading } from '@/components/marketing/section-heading';
 import { SIGNUP_HREF } from '@/lib/site';
 import { getVideoById } from '@/lib/tutorial-videos';
 import { cn } from '@/lib/utils';
-import { DanielCards, RiyaCards } from './scene-cards';
+import { SceneCards } from './scene-cards';
 import { DanielScene } from './scenes/daniel-scene';
 import { RiyaScene } from './scenes/riya-scene';
 import { ScreenScene } from './scenes/screen-scene';
@@ -19,18 +19,8 @@ import { BEAT_MS, VIEWS, type View } from './story-data';
 type BeatIndex = 0 | 1 | 2;
 
 const SCENES: Record<View['id'], (props: { beat: BeatIndex }) => React.ReactNode> = {
-  riya: ({ beat }) => (
-    <>
-      <RiyaScene beat={beat} />
-      <RiyaCards beat={beat} />
-    </>
-  ),
-  daniel: ({ beat }) => (
-    <>
-      <DanielScene beat={beat} />
-      <DanielCards beat={beat} />
-    </>
-  ),
+  riya: RiyaScene,
+  daniel: DanielScene,
   screen: ScreenScene,
 };
 
@@ -66,7 +56,7 @@ export function StoryCarousel() {
   };
 
   return (
-    <section id="story" className="landing-section scroll-mt-16 border-b border-border">
+    <section id="story" className="landing-section landing-fit scroll-mt-16 border-b border-border">
       <div className="mx-auto max-w-container-xl px-6">
         <SectionHeading eyebrow="In the room" title="One question. Three views." />
 
@@ -76,7 +66,7 @@ export function StoryCarousel() {
           aria-roledescription="carousel"
           aria-label="One question, three views"
           data-running={running}
-          className="mt-10"
+          className="mt-10 lg:mt-[var(--fit-gap)]"
           onKeyDown={onKeyDown}
           onPointerEnter={(event) =>
             event.pointerType === 'mouse' && setHeld((prev) => ({ ...prev, hover: true }))
@@ -97,8 +87,14 @@ export function StoryCarousel() {
           }}
         >
           <div className="grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-14">
-            <div className="scene-frame relative aspect-[4/5] w-full touch-pan-y overflow-hidden rounded-2xl sm:aspect-[8/7] lg:order-2">
-              <Scene beat={beat} />
+            <div
+              data-view={view.id}
+              className="scene-frame w-full touch-pan-y rounded-2xl lg:order-2"
+            >
+              <SceneCards view={view.id} beat={beat} />
+              <div className="scene-stage">
+                <Scene beat={beat} />
+              </div>
             </div>
 
             <div>
@@ -141,7 +137,7 @@ export function StoryCarousel() {
             </div>
           </div>
 
-          <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8 lg:mt-[var(--fit-gap)]">
             <div className="grid flex-1 grid-cols-3 gap-3 sm:gap-5">
               {VIEWS.map((item, index) => {
                 const current = index === viewIndex;

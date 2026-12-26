@@ -16,8 +16,8 @@ export function ScreenScene({ beat }: { beat: Pose }) {
   return (
     <svg
       viewBox="0 0 640 560"
-      preserveAspectRatio="xMidYMax slice"
-      className="scene scene-screen absolute inset-0 h-full w-full"
+      preserveAspectRatio="xMidYMax"
+      className="scene scene-screen"
       data-beat={beat}
       aria-hidden="true"
     >
@@ -26,7 +26,7 @@ export function ScreenScene({ beat }: { beat: Pose }) {
       <circle className="scene-beam" cx="290" cy="190" r="250" fill="var(--sc-glow)" />
 
       {/* The projector screen */}
-      <path d="M170 0v40M414 0v40" stroke="var(--sc-chair)" strokeWidth="4" />
+      <path d="M170-60v100M414-60v100" stroke="var(--sc-chair)" strokeWidth="4" />
       <rect x="104" y="36" width="376" height="236" rx="12" fill="var(--sc-seat)" />
       <rect x="112" y="44" width="360" height="220" rx="6" fill="var(--sc-slide)" />
 
@@ -97,13 +97,18 @@ export function ScreenScene({ beat }: { beat: Pose }) {
       <path d="M446 384h112l-12 176h-88Z" fill="var(--sc-chair)" />
       <rect x="440" y="376" width="124" height="13" rx="5" fill="var(--sc-seat)" />
 
+      {/* On a wide stage the room carries on past both edges of the drawing */}
       <g fill="var(--sc-crowd-far)">
+        <Figure x={-142} y={400} scale={0.5} hair="bun" tilt={-12} />
+        <Figure x={-46} y={404} scale={0.5} hair="scarf" tilt={12} />
         <Figure x={46} y={398} scale={0.5} hair="long" tilt={12} />
         <Figure x={140} y={404} scale={0.5} hair="short" tilt={-14} early />
         <Figure x={236} y={400} scale={0.5} hair="bun" tilt={13} />
         <Figure x={330} y={404} scale={0.5} hair="scarf" tilt={-10} />
         <Figure x={418} y={400} scale={0.5} hair="curls" tilt={14} early />
         <Figure x={612} y={400} scale={0.5} hair="short" tilt={-12} />
+        <Figure x={704} y={404} scale={0.5} hair="long" tilt={12} early />
+        <Figure x={796} y={400} scale={0.5} hair="curls" tilt={-13} />
       </g>
       <GlowPhone x={94} y={428} order={0} far idle />
       <GlowPhone x={286} y={428} order={3} far idle />
@@ -126,9 +131,11 @@ export function ScreenScene({ beat }: { beat: Pose }) {
             strokeLinecap="round"
           />
         </g>
+        <Figure x={-82} y={500} scale={0.82} hair="short" tilt={13} />
         <Figure x={64} y={496} scale={0.82} hair="curls" tilt={-13} />
         <Figure x={354} y={500} scale={0.82} hair="short" tilt={12} early />
         <Figure x={560} y={496} scale={0.82} hair="long" tilt={-14} />
+        <Figure x={714} y={500} scale={0.82} hair="bun" tilt={12} />
       </g>
       <RiyaFromBehind x={208} y={500} scale={0.82} tilt={15} early />
       <GlowPhone x={136} y={522} order={2} idle />

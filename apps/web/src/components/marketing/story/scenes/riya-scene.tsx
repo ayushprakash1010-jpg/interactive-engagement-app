@@ -8,8 +8,8 @@ export function RiyaScene({ beat }: { beat: Pose }) {
   return (
     <svg
       viewBox="0 0 640 560"
-      preserveAspectRatio="xMidYMax slice"
-      className="scene scene-riya absolute inset-x-0 bottom-0 h-[78%] w-full sm:h-full"
+      preserveAspectRatio="xMidYMax"
+      className="scene scene-riya"
       data-beat={beat}
       aria-hidden="true"
     >
@@ -17,15 +17,22 @@ export function RiyaScene({ beat }: { beat: Pose }) {
       <rect width="640" height="560" fill="var(--sc-wall)" />
       <circle cx="322" cy="262" r="222" fill="var(--sc-glow)" />
 
+      {/* On a wide stage the room carries on past both edges of the drawing */}
       <g fill="var(--sc-crowd-far)">
+        <Figure x={-146} y={300} scale={0.6} hair="long" />
+        <Figure x={-52} y={292} scale={0.6} hair="curls" />
         <Figure x={52} y={300} scale={0.6} hair="bun" />
         <Figure x={148} y={290} scale={0.6} hair="short" />
         <Figure x={498} y={292} scale={0.6} hair="scarf" />
         <Figure x={594} y={300} scale={0.6} hair="short" />
+        <Figure x={694} y={292} scale={0.6} hair="long" />
+        <Figure x={790} y={300} scale={0.6} hair="bun" />
       </g>
       <g fill="var(--sc-crowd-near)">
+        <Figure x={-80} y={396} scale={0.86} hair="short" />
         <Figure x={92} y={396} scale={0.86} hair="curls" />
         <Figure x={552} y={396} scale={0.86} hair="long" />
+        <Figure x={722} y={396} scale={0.86} hair="scarf" />
       </g>
 
       <GlowPhone x={150} y={352} order={0} far upvote />
@@ -34,6 +41,8 @@ export function RiyaScene({ beat }: { beat: Pose }) {
       <GlowPhone x={610} y={366} order={4} far upvote />
       <GlowPhone x={92} y={456} order={2} upvote />
       <GlowPhone x={552} y={456} order={5} upvote />
+      <GlowPhone x={-80} y={456} order={4} upvote />
+      <GlowPhone x={722} y={456} order={3} upvote />
 
       {/* Her chair */}
       <path d="M170 560V392c0-26 20-46 46-46h212c26 0 46 20 46 46v168Z" fill="var(--sc-chair)" />
@@ -231,13 +240,15 @@ export function RiyaScene({ beat }: { beat: Pose }) {
       </g>
 
       {/* Her question leaving the phone */}
-      <SceneLine d="M356 372H440l10 0 9-14 13 30 9-21 6 5H640" />
+      <SceneLine d="M356 372H440l10 0 9-14 13 30 9-21 6 5H800" />
 
       {/* The row in front */}
       <g fill="var(--sc-seat)">
-        <path d="M-30 560v-38c0-20 14-34 34-34h150c20 0 34 14 34 34v38Z" />
-        <path d="M212 560v-38c0-20 14-34 34-34h150c20 0 34 14 34 34v38Z" />
-        <path d="M454 560v-38c0-20 14-34 34-34h150c20 0 34 14 34 34v38Z" />
+        <path d="M-272 572v-50c0-20 14-34 34-34h150c20 0 34 14 34 34v50Z" />
+        <path d="M-30 572v-50c0-20 14-34 34-34h150c20 0 34 14 34 34v50Z" />
+        <path d="M212 572v-50c0-20 14-34 34-34h150c20 0 34 14 34 34v50Z" />
+        <path d="M454 572v-50c0-20 14-34 34-34h150c20 0 34 14 34 34v50Z" />
+        <path d="M696 572v-50c0-20 14-34 34-34h150c20 0 34 14 34 34v50Z" />
       </g>
     </svg>
   );

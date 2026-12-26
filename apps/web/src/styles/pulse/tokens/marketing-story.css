@@ -5,6 +5,84 @@
  * a `data-pose`; these rules move it from one pose to the next.
  * ============================================================ */
 
+/* ---- Layout of a scene ------------------------------------------------ */
+/* Every drawing is 640 by 560 and stands on the bottom edge of its frame.
+   Whatever lies outside that box is still drawn, so a wider frame shows more
+   of the room instead of cropping the people in it. */
+.scene-frame { position: relative; overflow: hidden; }
+.scene {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* With room to spare, the cards float over the wall beside the person. */
+@media (min-width: 640px) {
+  .scene-frame { aspect-ratio: 8 / 7; }
+  .scene-cards,
+  .scene-stage { position: absolute; inset: 0; }
+  .scene-cards { z-index: 1; }
+  .scene-card { position: absolute; }
+}
+@media (min-width: 640px) and (max-width: 767px) {
+  .scene:not(.scene-screen) { height: 88%; }
+}
+
+/* On phones, and where the scene shares a narrow window with the text, the
+   cards get a row of their own above the drawing. They stay clear of faces
+   however small the screen or large the text. */
+@media (max-width: 639px), (min-width: 1024px) and (max-width: 1151px) {
+  .scene-frame { display: flex; flex-direction: column; }
+  .scene-cards {
+    position: relative;
+    display: grid;
+    z-index: 1;
+    padding: 0.75rem;
+  }
+  .scene-beat {
+    grid-area: 1 / 1;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .scene-beat > .scene-card { position: static; width: auto; max-width: none; }
+  /* The longer of two cards wraps first, down to a width that still reads well. */
+  .scene-beat > .scene-card-main { flex-shrink: 1000; min-width: 7.5rem; }
+  .scene-stage { position: relative; flex: 1; }
+  /* The wall above their heads may run up behind the cards. */
+  .scene { height: 114%; }
+
+  /* The big screen has no cards, so it takes the whole frame. */
+  [data-view='screen'] > .scene-stage { position: static; }
+  .scene-screen { height: 100%; }
+}
+@media (max-width: 639px) {
+  .scene-frame {
+    --scene-w: calc(100vw - 3rem);
+    min-height: calc(var(--scene-w) * 1.25);
+  }
+  /* Tall enough for the head and a little wall above it. */
+  .scene-stage { min-height: calc(var(--scene-w) * 0.86); }
+  .scene { left: -6%; width: 112%; height: calc(var(--scene-w) * 0.98); }
+  .scene-screen {
+    left: calc(var(--scene-w) * -0.2143);
+    width: calc(var(--scene-w) * 1.4286);
+    height: calc(var(--scene-w) * 1.25);
+  }
+}
+
+/* Laptops: what is left of the window after the header, the heading and the
+   controls (11.5rem together) and the space around them. */
+@media (min-width: 1024px) {
+  .scene-frame {
+    max-height: max(20rem, calc(100vh - 11.5rem - 2 * var(--fit-pad) - 2 * var(--fit-gap)));
+  }
+}
+
 /* ---- Story scenes ---------------------------------------------------- */
 /* Skin stays the same in both themes; only the room and the light change. */
 .scene-frame {
@@ -204,7 +282,6 @@
 .scene-screen:not([data-beat='0']) .scene-glow { opacity: 1; }
 
 .scene-card {
-  position: absolute;
   padding: 0.75rem 0.875rem;
   border: 1px solid var(--border-default);
   border-radius: var(--radius-lg);
