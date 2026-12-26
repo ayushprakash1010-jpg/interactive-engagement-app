@@ -173,7 +173,7 @@
 .landing-dashboard { --question-height: 44px; --question-step: 52px; }
 @media (min-width: 640px) {
   .landing-dashboard { margin-left: 84px; }
-  /* Below the header, 104px of the dashboard is behind the phone, plus a 24px gap. */
+  /* 104px of the dashboard is behind the phone, plus a 24px gap. */
   .landing-dashboard-row { padding-inline: 128px 20px; }
 }
 @media (min-width: 1024px) and (max-width: 1279px) {

@@ -1,0 +1,252 @@
+/* ============================================================
+ * Pulse — Landing page: "One question. Three views."
+ *
+ * The three illustrated scenes and the carousel around them. Each figure has
+ * a `data-pose`; these rules move it from one pose to the next.
+ * ============================================================ */
+
+/* ---- Story scenes ---------------------------------------------------- */
+/* Skin stays the same in both themes; only the room and the light change. */
+.scene-frame {
+  --sc-wall:       #dceae9;
+  --sc-glow:       #f3f0e8;
+  --sc-crowd-far:  #bcd6d6;
+  --sc-crowd-near: #96c0c1;
+  --sc-chair:      #4f98a3;
+  --sc-seat:       #01565b;
+  --sc-light:      #01696f;
+  --sc-top:        #e2a63b;
+  --sc-top-shade:  #c78a22;
+  --sc-shirt:      #fffdf8;
+  --sc-hair:       #2b211d;
+  --sc-hair-shine: #4a3a32;
+  --sc-phone:      #23211d;
+  --sc-phone-lens: #45423b;
+  --sc-slide:      #e4dfd3;
+  --sc-slide-ink:  #a39d8f;
+  --sc-screen:     #fffdf8;
+  --sc-screen-ink: #23211d;
+  --sc-skin:       #bd7f55;
+  --sc-skin-shade: #9c623d;
+  --sc-lip:        #7d352c;
+  --sc-blush:      #b87150;
+  --sc-accent:     #f3d9a4;
+  --sc-mark:       #6fd0d3;
+  --sc-dan-skin:   #8a5639;
+  --sc-dan-shade:  #6b3f29;
+  --sc-dan-top:    #c8583a;
+  --sc-dan-top-shade: #a34329;
+  background: var(--sc-wall);
+}
+.dark .scene-frame {
+  --sc-wall:       #10292c;
+  --sc-glow:       #1d4a4e;
+  --sc-crowd-far:  #183b3f;
+  --sc-crowd-near: #255a5e;
+  --sc-chair:      #3a7d84;
+  --sc-seat:       #0a1c1e;
+  --sc-light:      #6fd0d3;
+  --sc-top:        #dfa540;
+  --sc-top-shade:  #bd8526;
+  --sc-shirt:      #f5f3ee;
+  --sc-hair:       #1f1714;
+  --sc-hair-shine: #45342c;
+  --sc-phone:      #0a1718;
+  --sc-slide:      #35504f;
+  --sc-slide-ink:  #6f8b89;
+  --sc-phone-lens: #3a5a5b;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme='system'] .scene-frame {
+    --sc-wall:       #10292c;
+    --sc-glow:       #1d4a4e;
+    --sc-crowd-far:  #183b3f;
+    --sc-crowd-near: #255a5e;
+    --sc-chair:      #3a7d84;
+    --sc-seat:       #0a1c1e;
+    --sc-light:      #6fd0d3;
+    --sc-top:        #dfa540;
+    --sc-top-shade:  #bd8526;
+    --sc-shirt:      #f5f3ee;
+    --sc-hair:       #1f1714;
+    --sc-hair-shine: #45342c;
+    --sc-phone:      #0a1718;
+    --sc-slide:      #35504f;
+    --sc-slide-ink:  #6f8b89;
+    --sc-phone-lens: #3a5a5b;
+  }
+}
+
+.scene-head,
+.scene-pupils,
+.scene-lids,
+.scene-lashes,
+.scene-brow-left,
+.scene-brow-right {
+  transition: transform var(--dur-scene) var(--ease-out);
+}
+.scene-head { transform-origin: 322px 260px; }
+.scene-mouth,
+.scene-arms {
+  opacity: 0;
+  transition: opacity var(--dur-base) linear;
+}
+.scene-glow {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-slow) linear, transform var(--dur-scene) var(--ease-out);
+}
+.scene-line {
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* ---- Riya ---- */
+/* Problem: looking away at the stage, brows up in the middle, hand at her collar. */
+.scene-riya[data-beat='0'] .scene-head { transform: rotate(-5deg) translate(-2px, 3px); }
+.scene-riya[data-beat='0'] .scene-pupils { transform: translate(-4.2px, 0.4px); }
+.scene-riya[data-beat='0'] .scene-brow-left { transform: rotate(-9deg) translate(-26px, 44px); }
+.scene-riya[data-beat='0'] .scene-brow-right { transform: rotate(9deg) translate(28px, -58px); }
+.scene-riya[data-beat='0'] .scene-mouth-0,
+.scene-riya[data-beat='0'] .scene-arms-0 { opacity: 1; }
+
+/* Change: reading her phone. */
+.scene-riya[data-beat='1'] .scene-head { transform: rotate(3deg) translateY(8px); }
+.scene-riya[data-beat='1'] .scene-pupils { transform: translateY(3px); }
+.scene-riya[data-beat='1'] .scene-lids { transform: translateY(3.4px); }
+.scene-riya[data-beat='1'] .scene-lashes { transform: translateY(3px); }
+.scene-riya[data-beat='1'] .scene-mouth-1,
+.scene-riya[data-beat='1'] .scene-arms-1 { opacity: 1; }
+.scene-riya[data-beat='1'] .scene-line {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1100ms var(--ease-standard) 1700ms;
+}
+
+/* Payoff: she looks up, relieved. Her eyes rest instead of widening, and the
+   inner ends of her brows lift a little. The phones behind her have lit up. */
+.scene-riya[data-beat='2'] .scene-head { transform: rotate(3deg) translateY(-1px); }
+.scene-riya[data-beat='2'] .scene-pupils { transform: translate(1px, 0.4px); }
+.scene-riya[data-beat='2'] .scene-lids { transform: translateY(-2.4px); }
+.scene-riya[data-beat='2'] .scene-lashes { transform: translateY(-0.6px); }
+.scene-riya[data-beat='2'] .scene-brow-left { transform: rotate(-4deg) translate(-12px, 19px); }
+.scene-riya[data-beat='2'] .scene-brow-right { transform: rotate(4deg) translate(11px, -25px); }
+.scene-riya[data-beat='2'] .scene-mouth-2,
+.scene-riya[data-beat='2'] .scene-arms-1,
+.scene-riya[data-beat='2'] .scene-glow { opacity: 1; }
+.scene-riya[data-beat='2'] .scene-glow { transform: none; }
+
+/* ---- Daniel ---- */
+.daniel .scene-head { transform-origin: 322px 260px; }
+
+/* Problem: a hopeful look around a silent room, one palm out. */
+.daniel[data-pose='0'] .scene-head { transform: rotate(-4deg) translateY(1px); }
+.daniel[data-pose='0'] .scene-pupils { transform: translate(-3.4px, 0.6px); }
+.daniel[data-pose='0'] .scene-lids { transform: translateY(-4px); }
+.daniel[data-pose='0'] .scene-lashes { transform: translateY(-1.2px); }
+.daniel[data-pose='0'] .scene-brow-left { transform: rotate(-10deg) translate(-29px, 46px); }
+.daniel[data-pose='0'] .scene-brow-right { transform: rotate(10deg) translate(28px, -64px); }
+
+/* Change: eyes on the laptop. */
+.daniel[data-pose='1'] .scene-head { transform: rotate(2deg) translateY(7px); }
+.daniel[data-pose='1'] .scene-pupils { transform: translateY(3px); }
+.daniel[data-pose='1'] .scene-lids { transform: translateY(3.4px); }
+.daniel[data-pose='1'] .scene-lashes { transform: translateY(3px); }
+
+/* Payoff: he looks up and starts answering. */
+.daniel[data-pose='2'] .scene-head { transform: rotate(4deg) translateY(-2px); }
+.daniel[data-pose='2'] .scene-pupils { transform: translate(3px, 0.6px); }
+.daniel[data-pose='2'] .scene-lids { transform: translateY(-1.6px); }
+.daniel[data-pose='2'] .scene-lashes { transform: translateY(-0.4px); }
+.daniel[data-pose='2'] .scene-brow-left,
+.daniel[data-pose='2'] .scene-brow-right { transform: translateY(-1.6px); }
+
+.daniel[data-pose='0'] :is(.scene-mouth-0, .scene-arms-0),
+.daniel[data-pose='1'] :is(.scene-mouth-1, .scene-arms-1),
+.daniel[data-pose='2'] :is(.scene-mouth-2, .scene-arms-2) { opacity: 1; }
+
+.scene-daniel[data-beat='1'] .scene-line {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1000ms var(--ease-standard) 500ms;
+}
+/* The room answers a moment after the poll goes out. */
+.scene-daniel:not([data-beat='0']) .scene-glow { opacity: 1; transform: none; }
+.scene-chevron { opacity: 0; transition: opacity var(--dur-slow) linear; }
+[data-beat='2'] .scene-chevron { opacity: 1; }
+
+/* ---- The big screen ---- */
+/* Heads are down and turned away, then up: a few first, then everyone. */
+.scene-listener { transition: transform var(--dur-slower) var(--ease-out); }
+.scene-screen[data-beat='0'] .scene-listener,
+.scene-screen[data-beat='1'] .scene-listener:not([data-early]) {
+  transform: rotate(var(--tilt)) translateY(22px);
+}
+.scene-slide,
+.scene-poll,
+.scene-beam,
+.scene-point { opacity: 0; transition: opacity var(--dur-slow) linear; }
+.scene-screen[data-beat='0'] .scene-slide,
+.scene-screen:not([data-beat='0']) .scene-poll,
+.scene-screen:not([data-beat='0']) .scene-beam,
+.scene-screen[data-beat='2'] .scene-point { opacity: 1; }
+
+.scene-bar {
+  transform: translateX(-100%);
+  transform-box: fill-box;
+  transition: transform 1100ms var(--ease-out) 300ms;
+}
+.scene-screen[data-beat='1'] .scene-bar { transform: translateX(calc(var(--early) - 100%)); }
+.scene-screen[data-beat='2'] .scene-bar { transform: translateX(calc(var(--final) - 100%)); }
+
+.scene-screen .scene-glow { transform: none; }
+.scene-screen:not([data-beat='0']) .scene-glow { opacity: 1; }
+
+.scene-card {
+  position: absolute;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-lg);
+  font-size: var(--text-sm);
+  transition:
+    opacity 580ms cubic-bezier(0.25, 0.7, 0.3, 1),
+    transform 580ms cubic-bezier(0.25, 0.7, 0.3, 1);
+}
+.scene-card[data-shown='true'] { transition-delay: 300ms; }
+.scene-card[data-shown='true'][data-order='1'] { transition-delay: 1100ms; }
+.scene-card[data-shown='false'] {
+  opacity: 0;
+  transform: translateY(12px);
+  transition-duration: 260ms;
+}
+.scene-card-thought { border-style: dashed; border-width: 2px; border-color: var(--border-strong); }
+
+/* ---- Story carousel ------------------------------------------------- */
+.story-text {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur-slow) linear, transform var(--dur-scene) var(--ease-out);
+}
+.story-text[data-active='false'] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: none;
+}
+.story-progress {
+  transform-origin: left;
+  transform: scaleX(var(--to));
+  animation: story-progress var(--beat) linear both;
+}
+[data-running='false'] .story-progress { animation-play-state: paused; }
+@keyframes story-progress {
+  from { transform: scaleX(var(--from)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene *,
+  .scene-card,
+  .story-text { transition: none !important; }
+}

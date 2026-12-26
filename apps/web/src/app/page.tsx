@@ -39,6 +39,7 @@ import { Reveal } from '@/components/marketing/motion/reveal';
 import { SectionHeading } from '@/components/marketing/section-heading';
 import { SiteFooter } from '@/components/marketing/site-footer';
 import { SiteHeader } from '@/components/marketing/site-header';
+import { StoryCarousel } from '@/components/marketing/story/story-carousel';
 import { SIGNUP_HREF } from '@/lib/site';
 import { cn } from '@/lib/utils';
 
@@ -133,6 +134,7 @@ export default function LandingPage() {
       <main className="flex-1">
         <Hero />
         <IntegrationsStrip />
+        <StoryCarousel />
 
         <section id="features" className="landing-section scroll-mt-16">
           <div className="mx-auto max-w-container-xl px-6">
