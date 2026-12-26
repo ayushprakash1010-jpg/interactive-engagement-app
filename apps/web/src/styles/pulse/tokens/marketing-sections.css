@@ -74,6 +74,41 @@
   transition: none;
 }
 
+/* ---- Integrations hub -------------------------------------------------- */
+.hub-branch {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 620ms var(--ease-standard);
+}
+.hub-branch[data-on='false'] { stroke-dashoffset: 1; }
+.hub-row {
+  border-color: var(--border-default);
+  transition: border-color var(--dur-slow) linear 420ms;
+}
+.hub-row[data-on='true'] { border-color: color-mix(in srgb, var(--brand) 55%, var(--border-default)); }
+
+/* Phones: one line running down behind the cards, visible between them. */
+@media (max-width: 1023px) {
+  .hub { isolation: isolate; }
+  .hub::before,
+  .hub::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 27px;
+    top: 3.5rem;
+    bottom: 3rem;
+    width: 2px;
+    background: var(--border-strong);
+  }
+  .hub::after {
+    background: var(--brand);
+    transform: scaleY(var(--connected));
+    transform-origin: top;
+    transition: transform var(--dur-slow) linear;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pulse-landing :is(
     .preview-move, .preview-timer, .preview-word, .preview-panel, .preview-chart,
