@@ -12,10 +12,8 @@ import {
   Shield,
   Download,
   BarChart3,
-  Palette,
-  HeadphonesIcon,
+  KeyRound,
   Building2,
-  Crown,
   Star,
 } from 'lucide-react';
 import { SALES_EMAIL, SALES_HREF } from '@/lib/site';
@@ -25,6 +23,11 @@ import { cn } from '@/lib/utils';
 
 // ── Plan definitions ────────────────────────────────────────────────────────
 
+/**
+ * Limits match apps/api/src/billing/plan-config.ts, and the lineup matches the
+ * landing page. List only what exists. Pro is still a valid plan in the API; it
+ * is left out here because it adds nothing to Basic yet.
+ */
 const PLANS = [
   {
     key: 'free',
@@ -37,12 +40,11 @@ const PLANS = [
     features: {
       participants: '50 / month',
       events: 'Unlimited',
-      ai: '10 / month',
+      ai: '25 / month',
       qaModeration: false,
-      customBranding: false,
       advancedAnalytics: false,
       dataExport: false,
-      prioritySupport: false,
+      sso: false,
     },
   },
   {
@@ -57,31 +59,10 @@ const PLANS = [
       participants: 'Unlimited',
       events: 'Unlimited',
       ai: 'Unlimited',
-      qaModeration: false,
-      customBranding: false,
-      advancedAnalytics: false,
-      dataExport: true,
-      prioritySupport: false,
-    },
-  },
-  {
-    key: 'pro',
-    name: 'Pro',
-    price: { monthly: 999, annual: 799 },
-    tagline: 'For professional hosts',
-    icon: Crown,
-    gradient: 'from-violet-500 to-purple-600',
-    glow: 'shadow-violet-500/25',
-    badge: 'Most Popular',
-    features: {
-      participants: 'Unlimited',
-      events: 'Unlimited',
-      ai: 'Unlimited',
       qaModeration: true,
-      customBranding: true,
       advancedAnalytics: true,
       dataExport: true,
-      prioritySupport: false,
+      sso: false,
     },
   },
   {
@@ -97,22 +78,20 @@ const PLANS = [
       events: 'Unlimited',
       ai: 'Unlimited',
       qaModeration: true,
-      customBranding: true,
       advancedAnalytics: true,
       dataExport: true,
-      prioritySupport: true,
+      sso: true,
     },
   },
 ] as const;
 
 const FEATURE_ROWS = [
   { key: 'participants', label: 'Participants / month', icon: Users },
-  { key: 'ai', label: 'AI generations / month', icon: Sparkles },
+  { key: 'ai', label: 'AI requests / month', icon: Sparkles },
   { key: 'dataExport', label: 'Data export (CSV/PDF)', icon: Download },
   { key: 'qaModeration', label: 'Q&A moderation', icon: Shield },
   { key: 'advancedAnalytics', label: 'Advanced analytics', icon: BarChart3 },
-  { key: 'customBranding', label: 'Custom branding', icon: Palette },
-  { key: 'prioritySupport', label: 'Priority support', icon: HeadphonesIcon },
+  { key: 'sso', label: 'SSO (SAML) on request', icon: KeyRound },
 ] as const;
 
 /**
@@ -230,8 +209,15 @@ export default function BillingPage() {
           </div>
         )}
 
+        {/* Pro is no longer listed, so its customers have no "Current Plan" card */}
+        {currentPlan === 'pro' && (
+          <p className="text-center text-sm text-ink-secondary">
+            You&apos;re on the Pro plan. It&apos;s no longer listed here, but your access hasn&apos;t changed.
+          </p>
+        )}
+
         {/* ── Pricing Cards ─────────────────────────────────────────────────── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
           {PLANS.map((plan) => {
             const isCurrent = currentPlan === plan.key;
             const price = billing === 'annual' ? plan.price.annual : plan.price.monthly;
@@ -246,18 +232,8 @@ export default function BillingPage() {
                   isCurrent
                     ? 'border-brand/50 bg-brand/5 ring-1 ring-brand/30'
                     : 'border-border bg-surface-sunken hover:border-border hover:bg-surface-card',
-                  plan.key === 'pro' && !isCurrent && 'border-violet-500/30',
                 )}
               >
-                {/* Popular badge */}
-                {'badge' in plan && plan.badge && (
-                  <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                    <span className="px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-violet-500 to-purple-600 text-white shadow-lg">
-                      {plan.badge}
-                    </span>
-                  </div>
-                )}
-
                 {/* Current plan badge */}
                 {isCurrent && (
                   <div className="absolute -top-3 left-1/2 -translate-x-1/2">
@@ -300,7 +276,7 @@ export default function BillingPage() {
                   </div>
                   <div className="flex items-center gap-2 text-xs text-ink-secondary">
                     <Sparkles className="w-3.5 h-3.5 text-ink-muted shrink-0" />
-                    {plan.features.ai} AI generations
+                    {plan.features.ai} AI requests
                   </div>
                 </div>
 
@@ -380,7 +356,7 @@ export default function BillingPage() {
         {/* ── Full Feature Comparison Table ────────────────────────────────── */}
         <div className="space-y-4">
           <h2 className="text-xl font-bold text-ink-primary">Full comparison</h2>
-          <div className="rounded-2xl border border-border overflow-hidden">
+          <div className="rounded-2xl border border-border overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-surface-raised">
@@ -412,7 +388,7 @@ export default function BillingPage() {
                   >
                     <td className="p-4 text-ink-secondary">
                       <div className="flex items-center gap-2">
-                        <RowIcon className="w-3.5 h-3.5 text-ink-muted" />
+                        <RowIcon className="w-3.5 h-3.5 shrink-0 text-ink-muted" />
                         {label}
                       </div>
                     </td>
