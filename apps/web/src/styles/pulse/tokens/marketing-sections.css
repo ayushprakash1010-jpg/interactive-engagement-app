@@ -1,0 +1,170 @@
+/* ============================================================
+ * Pulse — Landing page: moving parts of the sections below the hero
+ * ============================================================ */
+
+/* ---- Feature previews ------------------------------------------------ */
+.preview-move { transition: transform var(--dur-scene) var(--ease-out); }
+.preview-bar-quiet { background: color-mix(in srgb, var(--brand) 38%, var(--surface-card)); }
+.preview-timer { transition: transform var(--dur-base) var(--ease-standard); }
+.preview-timer[data-running='true'] {
+  transform: translateX(-100%);
+  transition: transform 1500ms linear;
+}
+.preview-word {
+  transition:
+    transform var(--dur-scene) var(--ease-out),
+    opacity var(--dur-base) linear;
+}
+.preview-panel {
+  grid-area: 1 / 1;
+  transition:
+    transform var(--dur-slow) var(--ease-out),
+    opacity var(--dur-base) linear;
+}
+.preview-panel[data-shown='false'] {
+  opacity: 0;
+  transform: translateX(-16px);
+}
+.preview-panel + .preview-panel[data-shown='false'] { transform: translateX(16px); }
+.preview-chart {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1200ms var(--ease-standard);
+}
+.preview-chart[data-done='false'] {
+  clip-path: inset(0 45% 0 0);
+  transition: none;
+}
+
+/* ---- Three steps: one line, drawn by scrolling ------------------------ */
+.steps-track { stroke: var(--border-strong); stroke-width: 2px; }
+.steps-ink {
+  stroke: var(--brand);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  clip-path: inset(0 calc(100% - var(--drawn) * 100%) 0 0);
+  transition: clip-path 160ms linear;
+}
+@media (max-width: 767px) {
+  .steps-ink { clip-path: inset(0 0 calc(100% - var(--drawn) * 100%) 0); }
+}
+.steps-item {
+  transition:
+    transform var(--dur-scene) var(--ease-out),
+    opacity var(--dur-slow) linear;
+}
+.steps-item:nth-child(2) { transition-delay: 120ms; }
+.steps-item:nth-child(3) { transition-delay: 240ms; }
+.steps-bar {
+  transform: translateX(var(--rest));
+  transition: transform 900ms var(--ease-out) 120ms;
+}
+[data-reached='false'] .steps-item { opacity: 0; transform: translateY(12px); }
+[data-reached='false'] .steps-bar { transform: translateX(-100%); }
+
+/* ---- AI Studio --------------------------------------------------------- */
+.agenda-item {
+  transition:
+    transform var(--dur-scene) var(--ease-out),
+    opacity var(--dur-base) linear;
+}
+.agenda-item[data-shown='false'] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: none;
+}
+
+/* ---- Integrations hub -------------------------------------------------- */
+.hub-branch {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 620ms var(--ease-standard);
+}
+.hub-branch[data-on='false'] { stroke-dashoffset: 1; }
+.hub-row {
+  border-color: var(--border-default);
+  transition: border-color var(--dur-slow) linear 420ms;
+}
+.hub-row[data-on='true'] { border-color: color-mix(in srgb, var(--brand) 55%, var(--border-default)); }
+
+/* Phones: one line running down behind the cards, visible between them. */
+@media (max-width: 1023px) {
+  .hub { isolation: isolate; }
+  .hub::before,
+  .hub::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    left: 27px;
+    top: 3.5rem;
+    bottom: 3rem;
+    width: 2px;
+    background: var(--border-strong);
+  }
+  .hub::after {
+    background: var(--brand);
+    transform: scaleY(var(--connected));
+    transform-origin: top;
+    transition: transform var(--dur-slow) linear;
+  }
+}
+
+/* ---- Pricing toggle ---------------------------------------------------- */
+/* A real spring (stiffness 520, damping 40): quick, and 0.3% past its target
+   at most. Browsers without linear() get the nearest plain curve. */
+.landing-toggle { transition: transform 373ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+.landing-toggle[data-side='right'] { transform: translateX(100%); }
+@supports (transition-timing-function: linear(0, 1)) {
+  .landing-toggle {
+    transition-timing-function: linear(
+      0, 0.085, 0.258, 0.444, 0.608, 0.738, 0.834, 0.901, 0.944, 0.972,
+      0.988, 0.997, 1.001, 1.003, 1.003, 1.003, 1.002, 1.002, 1
+    );
+  }
+}
+
+/* ---- FAQ --------------------------------------------------------------- */
+/* The row grows to its content, so long answers are never cut off. A closed
+   answer is also `visibility: hidden`, which keeps it from screen readers. */
+.landing-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 260ms var(--ease-standard),
+    visibility 0s 260ms;
+}
+.landing-faq-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 340ms var(--ease-out);
+}
+.landing-faq-panel > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.landing-faq-panel p {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 140ms linear,
+    transform 260ms var(--ease-standard);
+}
+.landing-faq-panel[data-open='true'] p {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 260ms linear 80ms,
+    transform 420ms var(--ease-out) 40ms;
+}
+.landing-faq-chevron { transition: transform 340ms var(--ease-out); }
+[aria-expanded='true'] > .landing-faq-chevron { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-landing :is(
+    .preview-move, .preview-timer, .preview-word, .preview-panel, .preview-chart,
+    .steps-ink, .steps-item, .steps-bar, .agenda-item, .hub-branch, .hub-row,
+    .landing-toggle, .landing-faq-panel, .landing-faq-panel p, .landing-faq-chevron
+  ),
+  .pulse-landing .hub::after { transition: none !important; }
+}

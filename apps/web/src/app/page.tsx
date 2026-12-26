@@ -1,663 +1,112 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  BarChart3,
-  CheckCircle2,
-  Cloud,
-  Download,
-  LineChart,
-  MessagesSquare,
-  Play,
-  QrCode,
-  Sparkles,
-  Star,
-  Trophy,
-  Users,
-  Zap,
-  ClipboardList,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
+import { AIBadge } from '@/components/pulse';
 import { Button } from '@/components/ui/button';
-import { CardContent } from '@/components/ui/card';
-import { SiteHeader } from '@/components/marketing/site-header';
-import { SiteFooter } from '@/components/marketing/site-footer';
-import { AIShowcase } from '@/components/marketing/ai-showcase';
-import { AIBadge, Eyebrow, JoinCode, LiveDot } from '@/components/pulse';
-import {
-  ScrollReveal,
-  StaggerContainer,
-  GlowCard,
-  LivePollBars,
-  HeroSequence,
-  CursorParallax,
-  FloatingShape,
-  TypewriterText,
-  AnimatedCounter,
-} from '@/components/marketing/landing-animations';
-import { LandingDemoButton, StepDemoLink } from '@/components/marketing/landing-video-buttons';
-import { LandingTestimonials } from '@/components/marketing/landing-testimonials';
-import { LandingIntegrations } from '@/components/marketing/landing-integrations';
-import { LandingUseCases } from '@/components/marketing/landing-use-cases';
-import { LandingPricing } from '@/components/marketing/landing-pricing';
+import { AIStudio } from '@/components/marketing/ai/ai-studio';
+import { FeatureBento } from '@/components/marketing/features/feature-bento';
+import { Hero } from '@/components/marketing/hero/hero';
 import { LandingFaq } from '@/components/marketing/landing-faq';
 import {
-  PollDemo,
-  QADemo,
-  QuizDemo,
-  WordCloudDemo,
-  FeedbackDemo,
-  SurveyDemo,
-  AnalyticsDemo,
-  AIAgendaDemo,
-  QRJoinDemo,
-} from '@/components/marketing/feature-demos';
+  IntegrationsStrip,
+  LandingIntegrations,
+} from '@/components/marketing/landing-integrations';
+import { LandingPricing } from '@/components/marketing/landing-pricing';
+import { LandingUseCases } from '@/components/marketing/landing-use-cases';
+import { Reveal } from '@/components/marketing/motion/reveal';
+import { SectionHeading } from '@/components/marketing/section-heading';
+import { SiteFooter } from '@/components/marketing/site-footer';
+import { SiteHeader } from '@/components/marketing/site-header';
+import { StepsFlow } from '@/components/marketing/steps-flow';
+import { StoryCarousel } from '@/components/marketing/story/story-carousel';
+import { SIGNUP_HREF } from '@/lib/site';
 
-const SIGNUP_HREF = '/api/auth/signup?returnTo=/dashboard';
-
-const FEATURES = [
-  {
-    icon: BarChart3,
-    title: 'Live polls',
-    body: 'Single choice, multiple choice, rating scales, and open text. Results animate in real time as votes land.',
-    Demo: PollDemo,
-    iconBg: 'bg-teal-500/15',
-    iconColor: 'text-teal-400',
-    iconHoverBg: 'group-hover:bg-teal-500',
-    accentBar: 'bg-teal-500',
-  },
-  {
-    icon: MessagesSquare,
-    title: 'Anonymous Q\u0026A',
-    body: 'Your audience asks and upvotes questions. Moderate, approve, and mark answered from one queue.',
-    Demo: QADemo,
-    iconBg: 'bg-violet-500/15',
-    iconColor: 'text-violet-400',
-    iconHoverBg: 'group-hover:bg-violet-500',
-    accentBar: 'bg-violet-500',
-  },
-  {
-    icon: Trophy,
-    title: 'Interactive quizzes',
-    body: 'Timed questions, points, and a live leaderboard that keeps the room competitive and engaged.',
-    Demo: QuizDemo,
-    iconBg: 'bg-amber-500/15',
-    iconColor: 'text-amber-400',
-    iconHoverBg: 'group-hover:bg-amber-500',
-    accentBar: 'bg-amber-500',
-  },
-  {
-    icon: Cloud,
-    title: 'Word clouds',
-    body: 'Collect words on any prompt and watch a weighted cloud grow live on the big screen.',
-    Demo: WordCloudDemo,
-    iconBg: 'bg-sky-500/15',
-    iconColor: 'text-sky-400',
-    iconHoverBg: 'group-hover:bg-sky-500',
-    accentBar: 'bg-sky-500',
-  },
-  {
-    icon: Star,
-    title: 'Feedback forms',
-    body: 'Rating and open-text feedback captured during or after a session - structured and exportable.',
-    Demo: FeedbackDemo,
-    iconBg: 'bg-orange-500/15',
-    iconColor: 'text-orange-400',
-    iconHoverBg: 'group-hover:bg-orange-500',
-    accentBar: 'bg-orange-500',
-  },
-  {
-    icon: ClipboardList,
-    title: 'Surveys',
-    body: 'Multi-step questionnaires perfect for event registration, audience profiling, and comprehensive feedback.',
-    Demo: SurveyDemo,
-    iconBg: 'bg-pink-500/15',
-    iconColor: 'text-pink-400',
-    iconHoverBg: 'group-hover:bg-pink-500',
-    accentBar: 'bg-pink-500',
-  },
-  {
-    icon: LineChart,
-    title: 'Analytics & reports',
-    body: 'Participation, engagement timelines, and per-activity breakdowns. Export to CSV and PDF.',
-    Demo: AnalyticsDemo,
-    iconBg: 'bg-emerald-500/15',
-    iconColor: 'text-emerald-400',
-    iconHoverBg: 'group-hover:bg-emerald-500',
-    accentBar: 'bg-emerald-500',
-  },
-  {
-    icon: Sparkles,
-    title: 'AI Agenda Builder',
-    body: 'Describe your session in plain text. Pulse drafts a full agenda — polls, Q&A, word clouds — ready before you go live.',
-    Demo: AIAgendaDemo,
-    iconBg: 'bg-fuchsia-500/15',
-    iconColor: 'text-fuchsia-400',
-    iconHoverBg: 'group-hover:bg-fuchsia-500',
-    accentBar: 'bg-fuchsia-500',
-  },
-  {
-    icon: QrCode,
-    title: 'Instant QR Join',
-    body: 'Participants join from any device via a 6-character code or QR scan. No app, no account, zero friction.',
-    Demo: QRJoinDemo,
-    iconBg: 'bg-cyan-500/15',
-    iconColor: 'text-cyan-400',
-    iconHoverBg: 'group-hover:bg-cyan-500',
-    accentBar: 'bg-cyan-500',
-  },
-];
-
-const STEPS = [
-  {
-    icon: Zap,
-    title: 'Create an event',
-    body: 'Sign in and spin up an event in seconds - or let Pulse draft it. Build polls, quizzes, and more before you go live.',
-  },
-  {
-    icon: QrCode,
-    title: 'Share the code or QR',
-    body: 'Your audience joins instantly from any device - no app, no account, no friction.',
-  },
-  {
-    icon: Users,
-    title: 'Engage live',
-    body: 'Launch activities, take questions, and watch responses sync to the room in under a second.',
-  },
-];
-
-
-
-
-
-const SHOWCASE_ACTIVITIES = [
-  { label: 'Pulse check', type: 'Poll', value: '84%', tone: 'bg-brand' },
-  { label: 'Leadership Q&A', type: 'Questions', value: '37', tone: 'bg-ai' },
-  { label: 'Product quiz', type: 'Quiz', value: '#1', tone: 'bg-data-3' },
-  { label: 'Event feedback', type: 'Survey', value: '100%', tone: 'bg-data-4' },
-];
-
-function ProductPreview() {
-  return (
-    <CursorParallax strength={4} className="relative w-full">
-      {/* Animated hero glow behind the mockup */}
-      <div className="landing-hero-glow absolute -inset-x-6 top-0 -z-10 h-72" />
-      <div className="relative overflow-hidden rounded-xl border border-border bg-surface-card shadow-xl">
-        {/* Browser chrome */}
-        <div className="flex h-12 items-center justify-between border-b border-border bg-surface-raised px-4">
-          <div className="flex items-center gap-2" aria-hidden="true">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-500/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-warning/70" />
-            <span className="h-2.5 w-2.5 rounded-full bg-success/70" />
-          </div>
-          <div className="hidden rounded-sm border border-border bg-surface-card px-3 py-1 text-xs text-ink-muted sm:block">
-            pulse.app/dashboard/events/all-hands
-          </div>
-          <div className="flex items-center gap-2 text-xs font-medium text-ink-muted">
-            <LiveDot sizeClass="h-1.5 w-1.5" />
-            Live
-          </div>
-        </div>
-
-        <div className="grid gap-0 lg:grid-cols-[260px_1fr]">
-          <aside className="hidden border-r border-border bg-surface-raised p-5 lg:block">
-            <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
-              Workspace
-            </div>
-            <div className="mt-4 space-y-2">
-              {['Events', 'Activities', 'Analytics', 'AI Studio'].map((item, index) => (
-                <div
-                  key={item}
-                  className={
-                    index === 0
-                      ? 'rounded-md bg-brand-subtle px-3 py-2 text-sm font-semibold text-brand-subtle-text'
-                      : 'rounded-md px-3 py-2 text-sm text-ink-muted'
-                  }
-                >
-                  {item}
-                </div>
-              ))}
-            </div>
-          </aside>
-
-          <div className="p-4 sm:p-6 lg:p-7">
-            <div className="flex flex-col gap-4 border-b border-border pb-5 md:flex-row md:items-start md:justify-between">
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-full border border-border bg-surface-raised px-2.5 py-1 text-xs font-medium text-ink-muted">
-                    Live event
-                  </span>
-                  <span className="rounded-full bg-success-subtle px-2.5 py-1 text-xs font-semibold text-success">
-                    328 joined
-                  </span>
-                </div>
-                <h2 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">
-                  Quarterly all-hands
-                </h2>
-                <p className="mt-2 max-w-xl text-sm text-ink-muted">
-                  Polls, Q&A, quizzes, surveys, and feedback stay in one host view while the room joins
-                  from any device.
-                </p>
-              </div>
-              <div className="flex items-center gap-3 rounded-lg border border-border bg-surface-raised px-4 py-3">
-                <div className="grid h-12 w-12 place-items-center rounded-md bg-surface-card text-brand shadow-xs">
-                  <QrCode className="h-6 w-6" />
-                </div>
-                <div>
-                  <div className="text-xs font-medium text-ink-muted">Join code</div>
-                  <JoinCode code="QZ7K2P" size="sm" />
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {SHOWCASE_ACTIVITIES.map((activity) => (
-                <div
-                  key={activity.label}
-                  className="rounded-lg border border-border bg-surface-card p-4 shadow-xs transition duration-base hover:-translate-y-0.5 hover:shadow-md"
-                >
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs font-medium text-ink-muted">{activity.type}</span>
-                    <span className={`h-2.5 w-2.5 rounded-full ${activity.tone}`} />
-                  </div>
-                  <div className="mt-3 text-sm font-semibold">{activity.label}</div>
-                  <div className="mt-4 flex items-end justify-between">
-                    <span className="font-display text-3xl font-bold tabular-nums">
-                      {activity.value}
-                    </span>
-                    <span className="text-xs text-ink-muted">live now</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-5 grid gap-4 lg:grid-cols-[1.15fr_0.85fr]">
-              {/* Live poll with animated bars */}
-              <div className="rounded-lg border border-border bg-surface-raised p-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-base font-semibold">Live poll</h3>
-                  <span className="flex items-center gap-1.5 text-xs text-ink-muted">
-                    <LiveDot sizeClass="h-1.5 w-1.5" />
-                    Responding
-                  </span>
-                </div>
-                <p className="mb-4 mt-1 text-sm text-ink-muted">
-                  How aligned is our strategy this quarter?
-                </p>
-                <LivePollBars />
-              </div>
-
-              <div className="rounded-lg border border-border bg-surface-raised p-4">
-                <div className="flex items-center justify-between">
-                  <h3 className="text-base font-semibold">Question queue</h3>
-                  <MessagesSquare className="h-4 w-4 text-brand" />
-                </div>
-                <div className="mt-4 space-y-3">
-                  {[
-                    'What should teams focus on next?',
-                    'Can we see adoption by region?',
-                    'Will slides be shared after this?',
-                  ].map((question, index) => (
-                    <div key={question} className="rounded-md bg-surface-card p-3 text-sm shadow-xs">
-                      <div className="flex items-start justify-between gap-3">
-                        <span>{question}</span>
-                        <span className="shrink-0 rounded-full bg-brand-subtle px-2 py-0.5 text-xs font-semibold text-brand-subtle-text">
-                          {12 - index * 3}
-                        </span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </CursorParallax>
-  );
-}
+export const metadata: Metadata = {
+  title: { absolute: 'Pulse: live polls, Q&A and quizzes for meetings and events' },
+  description:
+    'Ask a question and everyone answers from their phone. Live polls, Q&A, quizzes, word clouds and surveys for all-hands, webinars, training and classrooms.',
+  alternates: { canonical: '/' },
+};
 
 export default function LandingPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-surface-canvas">
+    <div className="pulse-landing flex min-h-screen flex-col">
       <SiteHeader />
 
       <main className="flex-1">
-        {/* ── Hero ────────────────────────────────────────────────── */}
-        <section className="noise-overlay relative isolate overflow-hidden border-b border-border">
-          {/* Drifting radial gradient background */}
-          <div className="hero-gradient-drift absolute inset-0 -z-10" />
-          <div className="absolute left-1/2 top-0 -z-10 h-px w-[min(760px,80vw)] -translate-x-1/2 bg-gradient-to-r from-transparent via-brand/40 to-transparent" />
+        <Hero />
+        <IntegrationsStrip />
+        <StoryCarousel />
 
-          {/* Floating decorative blobs */}
-          <FloatingShape amplitude={7} periodMs={7000} phaseMs={0} className="pointer-events-none absolute -left-16 top-32 -z-10 h-56 w-56 rounded-full bg-brand/5 blur-3xl">
-            <span />
-          </FloatingShape>
-          <FloatingShape amplitude={9} periodMs={9000} phaseMs={2500} className="pointer-events-none absolute -right-20 top-48 -z-10 h-72 w-72 rounded-full bg-ai/5 blur-3xl">
-            <span />
-          </FloatingShape>
+        <section id="features" className="landing-section scroll-mt-16">
+          <div className="mx-auto max-w-container-xl px-6">
+            <Reveal>
+              <SectionHeading
+                eyebrow="Features"
+                title="Everything you can run in a live session"
+                lead="Build it once, then launch each activity when the room is ready for it."
+                layout="split"
+              />
+            </Reveal>
 
-          <div className="mx-auto max-w-container-xl px-6 pb-16 pt-6 sm:pt-10 lg:pb-24">
-            <div className="grid gap-6 lg:gap-12 lg:grid-cols-2">
-              <div className="text-center lg:text-left lg:pt-4">
-                <HeroSequence stepMs={90} baseDelay={80}>
-                  {/* Slot 0: Badge */}
-                  <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/20 bg-surface-card/90 px-3 py-1.5 text-xs font-semibold text-brand-subtle-text shadow-xs">
-                    <LiveDot sizeClass="h-1.5 w-1.5" />
-                    Real-time audience engagement
-                  </div>
-
-                  {/* Slot 1: Headline */}
-                  <h1 className="mx-auto max-w-2xl text-4xl font-extrabold tracking-tight sm:text-5xl lg:mx-0 lg:text-6xl">
-                    <span className="bg-gradient-to-r from-teal-400 via-emerald-400 to-teal-500 bg-clip-text text-transparent">
-                      AI-powered engagement,{' '}
-                    </span>
-                    <br className="hidden sm:block" />
-                    {/*
-                      Ghost + overlay trick:
-                      The invisible ghost always renders the LONGEST phrase so the
-                      h1 keeps its maximum height at every viewport width.
-                      TypewriterText is positioned absolute on top — changes to its
-                      content never affect the layout of elements below the h1.
-                    */}
-                    <span className="relative block">
-                      {/* Ghost: invisible, reserves max space */}
-                      <span
-                        aria-hidden="true"
-                        className="invisible bg-gradient-to-r from-teal-400 via-emerald-400 to-teal-500 bg-clip-text text-transparent"
-                      >
-                        built for every audience.
-                      </span>
-                      {/* Real typewriter: overlaid on the ghost */}
-                      <span className="absolute inset-0">
-                        <TypewriterText
-                          phrases={[
-                            'built for classrooms.',
-                            'built for webinars.',
-                            'built for all-hands.',
-                            'built for every audience.',
-                          ]}
-                          className="bg-gradient-to-r from-teal-400 via-emerald-400 to-teal-500 bg-clip-text text-transparent"
-                        />
-                      </span>
-                    </span>
-                  </h1>
-
-                  {/* Slot 2: Description */}
-                  <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-ink-muted sm:text-xl lg:mx-0">
-                    Effortlessly run live polls, interactive Q&A, and real-time quizzes. No downloads or sign-ups required—your audience joins instantly.
-                  </p>
-
-                  {/* Slot 3: CTA buttons */}
-                  <div>
-                    <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row lg:items-start lg:justify-start">
-                      <Button asChild size="xl" className="shimmer-cta shadow-glow-brand hero-cta-primary">
-                        <a href={SIGNUP_HREF}>
-                          Start here - it&apos;s free
-                          <ArrowRight className="h-4 w-4" />
-                        </a>
-                      </Button>
-                      <Button asChild size="xl" variant="outline" className="hero-cta-secondary">
-                        <Link href="/join">
-                          <Play className="h-4 w-4" />
-                          Join an event
-                        </Link>
-                      </Button>
-                      <LandingDemoButton />
-                    </div>
-                    <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-ink-muted lg:justify-start">
-                      <span className="inline-flex items-center gap-1.5">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-brand" />
-                        No credit card required
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <CheckCircle2 className="h-3.5 w-3.5 text-brand" />
-                        No sign-ups for participants
-                      </span>
-                    </div>
-                  </div>
-                </HeroSequence>
-              </div>
-
-              {/* Right Column: Visual */}
-              <div className="relative w-full lg:mt-0 flex justify-center lg:justify-start lg:block lg:h-[700px] min-h-[250px] sm:min-h-[350px]">
-                {/* Decorative glow */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] -z-10 rounded-full bg-brand/15 blur-[100px]" />
-
-                {/* Container for centering the scaled visual */}
-                <ScrollReveal delay={300} className="w-full flex justify-center lg:block">
-                  {/* Bounding box to prevent mobile overflow */}
-                  <div className="relative w-[315px] sm:w-[450px] md:w-[540px] lg:w-full h-[250px] sm:h-[350px] md:h-[400px] lg:h-auto">
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 lg:left-0 lg:-translate-x-0 w-[900px] origin-top scale-[0.35] sm:scale-[0.5] md:scale-[0.6] lg:scale-[0.65] xl:scale-[0.70] lg:origin-top-left">
-                      <div className="transform perspective-[2500px] hover:rotate-0 transition-transform duration-700 ease-out lg:-rotate-y-12 lg:rotate-x-8 shadow-2xl rounded-xl">
-                        <ProductPreview />
-                      </div>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              </div>
-            </div>
+            <FeatureBento />
           </div>
         </section>
 
-        {/* ── Stats bar ───────────────────────────────────────────── */}
-        <section className="border-b border-border bg-surface-card">
-          <div className="mx-auto grid max-w-container-xl grid-cols-1 gap-3 px-6 py-6 sm:grid-cols-2 lg:grid-cols-4">
-            {/* <1s — teal accent */}
-            <ScrollReveal delay={0}>
-              <div className="relative overflow-hidden rounded-lg border border-border bg-surface-raised p-5 shadow-xs transition duration-base hover:-translate-y-0.5 hover:bg-surface-card hover:shadow-md">
-                <div className="absolute left-0 top-0 h-full w-1 rounded-l-lg bg-teal-500" />
-                <div className="font-display text-3xl font-bold tracking-tight tabular-nums text-teal-400">&lt;1s</div>
-                <div className="mt-1 text-sm font-medium text-ink-muted">Broadcast latency</div>
-              </div>
-            </ScrollReveal>
-            {/* 5,000+ — brand accent + animated counter */}
-            <ScrollReveal delay={80}>
-              <div className="relative overflow-hidden rounded-lg border border-border bg-surface-raised p-5 shadow-xs transition duration-base hover:-translate-y-0.5 hover:bg-surface-card hover:shadow-md">
-                <div className="absolute left-0 top-0 h-full w-1 rounded-l-lg bg-brand" />
-                <div className="font-display text-3xl font-bold tracking-tight tabular-nums text-brand">
-                  <AnimatedCounter target={5000} suffix="+" duration={1800} />
-                </div>
-                <div className="mt-1 text-sm font-medium text-ink-muted">Live participants per event</div>
-              </div>
-            </ScrollReveal>
-            {/* No login — violet accent */}
-            <ScrollReveal delay={160}>
-              <div className="relative overflow-hidden rounded-lg border border-border bg-surface-raised p-5 shadow-xs transition duration-base hover:-translate-y-0.5 hover:bg-surface-card hover:shadow-md">
-                <div className="absolute left-0 top-0 h-full w-1 rounded-l-lg bg-violet-500" />
-                <div className="font-display text-3xl font-bold tracking-tight tabular-nums text-violet-400">No login</div>
-                <div className="mt-1 text-sm font-medium text-ink-muted">For participants</div>
-              </div>
-            </ScrollReveal>
-            {/* CSV / PDF — orange accent */}
-            <ScrollReveal delay={240}>
-              <div className="relative overflow-hidden rounded-lg border border-border bg-surface-raised p-5 shadow-xs transition duration-base hover:-translate-y-0.5 hover:bg-surface-card hover:shadow-md">
-                <div className="absolute left-0 top-0 h-full w-1 rounded-l-lg bg-orange-500" />
-                <div className="font-display text-3xl font-bold tracking-tight tabular-nums text-orange-400">CSV / PDF</div>
-                <div className="mt-1 text-sm font-medium text-ink-muted">Session reports</div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
-
-        {/* ── Features ────────────────────────────────────────────── */}
-        <section id="features" className="scroll-mt-20">
-          <div className="mx-auto max-w-container-xl px-6 py-24">
-            <ScrollReveal>
-              <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-                <div>
-                  <Eyebrow className="mb-3">Everything in one place</Eyebrow>
-                  <h2 className="max-w-xl text-3xl font-bold tracking-tight sm:text-4xl">
-                    Every interaction your session needs, in one polished workflow
-                  </h2>
-                </div>
-                <p className="max-w-2xl text-base leading-7 text-ink-muted lg:justify-self-end">
-                  One platform for every interactive moment - built for the big screen, the host
-                  desk, and every phone in the room.
-                </p>
-              </div>
-            </ScrollReveal>
-
-            {/* 9 cards → clean 3×3 grid, no orphan */}
-            <StaggerContainer
-              staggerMs={90}
-              baseDelay={100}
-              className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
-            >
-              {FEATURES.map((feature) => (
-                <GlowCard
-                  key={feature.title}
-                  className="group h-full rounded-lg border border-border bg-surface-card shadow-xs transition duration-base hover:-translate-y-1 hover:shadow-lg"
-                >
-                  <CardContent className="p-6">
-                    <span className={`inline-flex h-11 w-11 items-center justify-center rounded-md transition duration-base ${feature.iconBg} ${feature.iconColor} ${feature.iconHoverBg} group-hover:text-white`}>
-                      <feature.icon className="h-5 w-5" />
-                    </span>
-                    <h3 className="mt-5 text-lg font-semibold">{feature.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-ink-muted">{feature.body}</p>
-                    {/* Mini animated demo — revealed on card hover */}
-                    <div className="mt-5 overflow-hidden rounded-md border border-border bg-surface-raised p-3 opacity-0 max-h-0 transition-all duration-500 group-hover:opacity-100 group-hover:max-h-40">
-                      <feature.Demo />
-                    </div>
-                  </CardContent>
-                </GlowCard>
-              ))}
-            </StaggerContainer>
-          </div>
-        </section>
-
-        {/* ── Use Cases ─────────────────────────────────────────── */}
         <LandingUseCases />
 
-        {/* ── Testimonials ─────────────────────────────────────────── */}
-        <LandingTestimonials />
-
-        {/* ── AI Studio ───────────────────────────────────────────── */}
-        <section id="ai" className="scroll-mt-20 border-y border-border bg-surface-raised">
-          <div className="mx-auto max-w-container-xl px-6 py-24">
-            <ScrollReveal>
-              <div className="grid gap-10 lg:grid-cols-[0.78fr_1.22fr] lg:items-center">
-                <div>
-                  <AIBadge label="AI Studio" />
-                  <h2 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
-                    Describe your session. Pulse drafts the first version.
-                  </h2>
-                  <p className="mt-4 text-base leading-7 text-ink-muted">
-                    Generate a runnable agenda in seconds, then let Pulse summarize open responses
-                    and cluster Q&A themes live. AI is a fast first draft you own - never autonomous.
-                  </p>
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {['Agenda drafts', 'Answer summaries', 'Theme clustering'].map((item) => (
-                      <span
-                        key={item}
-                        className="rounded-full border border-ai-border bg-ai-subtle px-3 py-1 text-xs font-semibold text-ai-subtle-text"
-                      >
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-                <div className="rounded-xl border border-ai-border bg-surface-card p-3 shadow-glow-ai">
-                  <AIShowcase />
-                </div>
-              </div>
-            </ScrollReveal>
+        <section
+          id="ai"
+          className="landing-section scroll-mt-16 border-y border-border bg-surface-raised"
+        >
+          <div className="mx-auto grid max-w-container-xl gap-10 px-6 lg:grid-cols-[0.75fr_1.25fr] lg:items-center lg:gap-14">
+            <Reveal>
+              <AIBadge label="AI Studio" />
+              <h2 className="landing-h2 mt-4">
+                Describe your session. Pulse drafts the first version.
+              </h2>
+              <p className="mt-4 text-lg leading-relaxed text-ink-muted">
+                During the session, Pulse can also summarize open answers and questions into themes.
+                AI is a fast first draft you own, never autonomous.
+              </p>
+            </Reveal>
+            <Reveal>
+              <AIStudio />
+            </Reveal>
           </div>
         </section>
 
-        {/* ── How it works ────────────────────────────────────────── */}
-        <section id="how-it-works" className="dot-grid-bg scroll-mt-20">
-          <div className="mx-auto max-w-container-xl px-6 py-24">
-            <ScrollReveal>
-              <div className="mx-auto max-w-2xl text-center">
-                <Eyebrow className="mb-3">How it works</Eyebrow>
-                <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Live in three steps</h2>
-                <p className="mt-4 text-ink-muted">From idea to interactive in minutes.</p>
-              </div>
-            </ScrollReveal>
+        <section id="how-it-works" className="landing-section scroll-mt-16">
+          <div className="mx-auto max-w-container-xl px-6">
+            <Reveal>
+              <SectionHeading eyebrow="How it works" title="Live in three steps" />
+            </Reveal>
 
-            <div className="relative mt-16">
-              {/* Animated connector line */}
-              <div className="step-connector-glow absolute left-[16.5%] right-[16.5%] top-8 hidden h-px md:block z-10" />
-
-              <StaggerContainer
-                staggerMs={120}
-                baseDelay={200}
-                className="grid gap-5 md:grid-cols-3 md:items-stretch relative z-20"
-              >
-                {STEPS.map((step, i) => (
-                  <div
-                    key={step.title}
-                    className="relative flex h-full flex-col rounded-lg border border-border bg-surface-card p-6 shadow-xs transition duration-base hover:-translate-y-0.5 hover:shadow-md"
-                  >
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand text-brand-foreground shadow-glow-brand">
-                      <step.icon className="h-5 w-5" />
-                    </span>
-                    <div className="mt-5 font-mono text-xs font-semibold uppercase tracking-wider text-brand">
-                      Step {i + 1}
-                    </div>
-                    <h3 className="mt-1 text-lg font-semibold">{step.title}</h3>
-                    <p className="mt-2 flex-1 text-sm leading-6 text-ink-muted">{step.body}</p>
-                    {i === 0 && <StepDemoLink videoId="create-event" label="Watch 30s clip" />}
-                    {i === 1 && <StepDemoLink videoId="getting-started" label="Watch 30s clip" />}
-                    {i === 2 && <StepDemoLink videoId="live-poll" label="Watch 30s clip" />}
-                  </div>
-                ))}
-              </StaggerContainer>
-            </div>
+            <StepsFlow />
           </div>
         </section>
 
-        {/* ── Integrations ─────────────────────────────────────────── */}
         <LandingIntegrations />
-
-        {/* ── Pricing ─────────────────────────────────────────────── */}
         <LandingPricing />
-
-        {/* ── FAQ ──────────────────────────────────────────────────── */}
         <LandingFaq />
 
-        {/* ── CTA ─────────────────────────────────────────────────── */}
-        <section className="border-t border-border">
-          <div className="mx-auto max-w-container-xl px-6 py-24">
-            <ScrollReveal>
-              <div className="pulse-stage relative isolate overflow-hidden rounded-xl border border-border px-6 py-16 text-center shadow-xl sm:px-10">
-                <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_20%_10%,rgba(122,57,187,0.28),transparent_34%),radial-gradient(circle_at_80%_0%,rgba(79,152,163,0.34),transparent_30%)]" />
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-surface-card text-brand shadow-lg">
-                  <Sparkles className="h-6 w-6" />
-                </div>
-                <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-bold tracking-tight text-ink-primary sm:text-4xl">
-                  Ready to make your next session interactive?
-                </h2>
-                <p className="mx-auto mt-4 max-w-xl text-base leading-7 text-ink-muted">
-                  Create your first event in minutes. Your audience just needs a code.
-                </p>
-                <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                  <Button asChild size="xl" className="shimmer-cta">
-                    <a href={SIGNUP_HREF}>
-                      Start here
-                      <ArrowRight className="h-4 w-4" />
-                    </a>
-                  </Button>
-                  <Button
-                    asChild
-                    size="xl"
-                    variant="outline"
-                    className="border-border bg-transparent text-ink-primary hover:bg-surface-card/10 hover:text-ink-primary"
-                  >
-                    <Link href="/login">Log in</Link>
-                  </Button>
-                </div>
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-5 text-sm text-ink-muted">
-                  <span className="inline-flex items-center gap-2">
-                    <QrCode className="h-4 w-4" />
-                    Code or QR join
-                  </span>
-                  <span className="inline-flex items-center gap-2">
-                    <Download className="h-4 w-4" />
-                    CSV and PDF reports
-                  </span>
-                </div>
-              </div>
-            </ScrollReveal>
+        <section className="pulse-stage border-t border-border">
+          <div className="landing-section mx-auto max-w-container-xl px-6 text-center">
+            <h2 className="landing-h2 mx-auto max-w-2xl">Ask your next room a question</h2>
+            <p className="mx-auto mt-4 max-w-xl text-lg text-ink-muted">
+              Create an event, share the code, and see what the room thinks.
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <Button asChild size="xl" className="w-full sm:w-auto">
+                <a href={SIGNUP_HREF}>
+                  Start free
+                  <ArrowRight className="h-4 w-4" />
+                </a>
+              </Button>
+              <Button asChild size="xl" variant="outline" className="w-full sm:w-auto">
+                <Link href="/join">Join with a code</Link>
+              </Button>
+            </div>
           </div>
         </section>
       </main>

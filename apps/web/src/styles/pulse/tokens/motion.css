@@ -11,6 +11,7 @@
   --dur-fast:    140ms; /* @kind other */ /* hover, press, toggles */
   --dur-base:    220ms; /* @kind other */ /* enter/leave, fades */
   --dur-slow:    420ms; /* @kind other */ /* results animating in, bar growth */
+  --dur-scene:   560ms; /* @kind other */ /* landing sections arriving */
   --dur-slower:  700ms; /* @kind other */ /* count-ups, big-screen reveals */
 
   /* Easing */
@@ -44,6 +45,7 @@
     --dur-fast: 0ms;    /* @kind other */
     --dur-base: 0ms;    /* @kind other */
     --dur-slow: 0ms;    /* @kind other */
+    --dur-scene: 0ms;   /* @kind other */
     --dur-slower: 0ms;  /* @kind other */
   }
 }

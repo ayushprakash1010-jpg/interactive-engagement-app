@@ -230,7 +230,7 @@ export default function BillingPage() {
                 className={cn(
                   'relative rounded-2xl border p-6 flex flex-col gap-5 transition-all duration-300',
                   isCurrent
-                    ? 'border-brand/50 bg-brand/5 ring-1 ring-brand/30'
+                    ? 'border-brand/50 bg-brand/[0.04] ring-1 ring-brand/30'
                     : 'border-border bg-surface-sunken hover:border-border hover:bg-surface-card',
                 )}
               >

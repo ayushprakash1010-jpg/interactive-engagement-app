@@ -1,6 +1,32 @@
 import type { Config } from 'tailwindcss';
 
 /**
+ * A colour backed by a CSS variable that also accepts Tailwind's opacity
+ * modifier. A plain `'var(--brand)'` string cannot: Tailwind has no channels to
+ * apply the alpha to, so `bg-brand/15` silently generates no CSS at all.
+ *
+ * Without a modifier the output is still exactly `var(--brand)`. Only the
+ * `/15` form uses color-mix().
+ *
+ * The cast is needed because Tailwind accepts colour functions at runtime but
+ * its `Config` type only allows strings here.
+ */
+function token(name: string): string {
+  const color = ({ opacityValue }: { opacityValue?: string | number } = {}) => {
+    // No modifier: Tailwind passes undefined or its own `var(--tw-…-opacity, 1)`.
+    if (opacityValue === undefined || String(opacityValue).startsWith('var(--tw-')) {
+      return `var(${name})`;
+    }
+    const alpha = Number(opacityValue);
+    const percent = Number.isFinite(alpha)
+      ? `${Number((alpha * 100).toFixed(2))}%`
+      : `calc(${opacityValue} * 100%)`;
+    return `color-mix(in srgb, var(${name}) ${percent}, transparent)`;
+  };
+  return color as unknown as string;
+}
+
+/**
  * Tailwind is mapped onto the Pulse Design System semantic tokens
  * (src/styles/pulse/tokens/*.css). shadcn/ui names (primary, muted, …)
  * resolve to Pulse tokens, so existing primitives re-theme automatically;
@@ -18,90 +44,90 @@ const config: Config = {
     extend: {
       colors: {
         // --- shadcn bridge -------------------------------------------------
-        border: 'var(--border-default)',
-        input: 'var(--border-default)',
-        ring: 'var(--ring-focus)',
-        background: 'var(--surface-canvas)',
-        foreground: 'var(--text-primary)',
+        border: token('--border-default'),
+        input: token('--border-default'),
+        ring: token('--ring-focus'),
+        background: token('--surface-canvas'),
+        foreground: token('--text-primary'),
         primary: {
-          DEFAULT: 'var(--brand)',
-          foreground: 'var(--text-on-brand)',
+          DEFAULT: token('--brand'),
+          foreground: token('--text-on-brand'),
         },
         secondary: {
-          DEFAULT: 'var(--surface-sunken)',
-          foreground: 'var(--text-secondary)',
+          DEFAULT: token('--surface-sunken'),
+          foreground: token('--text-secondary'),
         },
         destructive: {
-          DEFAULT: 'var(--error)',
-          foreground: 'var(--text-on-brand)',
+          DEFAULT: token('--error'),
+          foreground: token('--text-on-brand'),
         },
         muted: {
-          DEFAULT: 'var(--surface-offset)',
-          foreground: 'var(--text-muted)',
+          DEFAULT: token('--surface-offset'),
+          foreground: token('--text-muted'),
         },
         accent: {
-          DEFAULT: 'var(--brand-subtle)',
-          foreground: 'var(--brand-subtle-text)',
+          DEFAULT: token('--brand-subtle'),
+          foreground: token('--brand-subtle-text'),
         },
         card: {
-          DEFAULT: 'var(--surface-card)',
-          foreground: 'var(--text-primary)',
+          DEFAULT: token('--surface-card'),
+          foreground: token('--text-primary'),
         },
 
         // --- Pulse-native semantic tokens ----------------------------------
         brand: {
-          DEFAULT: 'var(--brand)',
-          hover: 'var(--brand-hover)',
-          active: 'var(--brand-active)',
-          subtle: 'var(--brand-subtle)',
-          'subtle-text': 'var(--brand-subtle-text)',
-          foreground: 'var(--text-on-brand)',
+          DEFAULT: token('--brand'),
+          hover: token('--brand-hover'),
+          active: token('--brand-active'),
+          subtle: token('--brand-subtle'),
+          'subtle-text': token('--brand-subtle-text'),
+          foreground: token('--text-on-brand'),
         },
         ai: {
-          DEFAULT: 'var(--ai)',
-          hover: 'var(--ai-hover)',
-          subtle: 'var(--ai-subtle)',
-          'subtle-text': 'var(--ai-subtle-text)',
-          border: 'var(--ai-border)',
-          foreground: 'var(--text-on-brand)',
+          DEFAULT: token('--ai'),
+          hover: token('--ai-hover'),
+          subtle: token('--ai-subtle'),
+          'subtle-text': token('--ai-subtle-text'),
+          border: token('--ai-border'),
+          foreground: token('--text-on-brand'),
         },
         success: {
-          DEFAULT: 'var(--success)',
-          subtle: 'var(--success-subtle)',
+          DEFAULT: token('--success'),
+          subtle: token('--success-subtle'),
         },
         warning: {
-          DEFAULT: 'var(--warning)',
-          subtle: 'var(--warning-subtle)',
+          DEFAULT: token('--warning'),
+          subtle: token('--warning-subtle'),
         },
         info: {
-          DEFAULT: 'var(--info)',
-          subtle: 'var(--info-subtle)',
+          DEFAULT: token('--info'),
+          subtle: token('--info-subtle'),
         },
-        live: 'var(--live)',
+        live: token('--live'),
         surface: {
-          canvas: 'var(--surface-canvas)',
-          card: 'var(--surface-card)',
-          raised: 'var(--surface-raised)',
-          sunken: 'var(--surface-sunken)',
-          offset: 'var(--surface-offset)',
-          inverse: 'var(--surface-inverse)',
+          canvas: token('--surface-canvas'),
+          card: token('--surface-card'),
+          raised: token('--surface-raised'),
+          sunken: token('--surface-sunken'),
+          offset: token('--surface-offset'),
+          inverse: token('--surface-inverse'),
         },
         ink: {
-          primary: 'var(--text-primary)',
-          secondary: 'var(--text-secondary)',
-          muted: 'var(--text-muted)',
-          faint: 'var(--text-faint)',
-          'on-dark': 'var(--text-on-dark)',
+          primary: token('--text-primary'),
+          secondary: token('--text-secondary'),
+          muted: token('--text-muted'),
+          faint: token('--text-faint'),
+          'on-dark': token('--text-on-dark'),
         },
         data: {
-          1: 'var(--data-1)',
-          2: 'var(--data-2)',
-          3: 'var(--data-3)',
-          4: 'var(--data-4)',
-          5: 'var(--data-5)',
-          6: 'var(--data-6)',
-          7: 'var(--data-7)',
-          8: 'var(--data-8)',
+          1: token('--data-1'),
+          2: token('--data-2'),
+          3: token('--data-3'),
+          4: token('--data-4'),
+          5: token('--data-5'),
+          6: token('--data-6'),
+          7: token('--data-7'),
+          8: token('--data-8'),
         },
       },
       fontFamily: {

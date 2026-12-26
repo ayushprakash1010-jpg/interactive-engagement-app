@@ -1,272 +1,230 @@
 'use client';
 
-import { useState } from 'react';
-import {
-  Monitor,
-  GraduationCap,
-  Building2,
-  Mic2,
-  CheckCircle2,
-} from 'lucide-react';
-import { Eyebrow } from '@/components/pulse';
-import { ScrollReveal } from './landing-animations';
+import * as React from 'react';
+import { Building2, Check, GraduationCap, Mic2, Monitor, Presentation } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { Reveal } from './motion/reveal';
+import { SectionHeading } from './section-heading';
 
-/* ─── Data ─────────────────────────────────────────────────── */
+/**
+ * Workplace sessions come first, classrooms last. Every activity named here
+ * exists in the product; the agendas are examples written for this page.
+ */
 const USE_CASES = [
+  {
+    id: 'all-hands',
+    label: 'All-hands',
+    Icon: Building2,
+    title: 'Answer the questions people actually have',
+    body: 'Leadership updates work better when the room can talk back. Let people ask without giving their name, and let everyone else vote on what matters.',
+    points: [
+      'Anonymous questions, ranked by upvotes',
+      'A review queue, so you approve questions before they appear',
+      'Quick polls to check how an update landed',
+    ],
+    agenda: [
+      { type: 'Word cloud', text: 'How are you arriving today, in one word?' },
+      { type: 'Poll', text: 'What should we focus on next quarter?' },
+      { type: 'Q&A', text: 'Ask leadership anything' },
+      { type: 'Feedback', text: 'Was this hour useful?' },
+    ],
+  },
   {
     id: 'webinars',
     label: 'Webinars',
     Icon: Monitor,
-    tagline: 'Turn passive viewers into active participants',
-    description:
-      'Run polls, Q&A, and feedback across audiences of any size — no downloads or sign-ups required on their end.',
-    benefits: [
-      'Live Q&A with upvoting — your best questions rise to the top automatically',
-      'Real-time polls gauge sentiment and keep energy high mid-session',
-      'Post-webinar feedback forms exported to CSV before the meeting ends',
+    title: 'Give remote viewers something to do',
+    body: 'People join from a link, code or QR in their browser, so they can take part without leaving the call for long.',
+    points: [
+      'Polls that show who is in the audience',
+      'Questions collected in one queue, not lost in chat',
+      'A feedback form before people drop off',
     ],
-    chips: ['Live polls', 'Anonymous Q&A', 'Feedback forms', 'Analytics'],
-    accentFrom: '#14b8a6', // teal-500
-    accentTo: '#10b981',   // emerald-500
-    tabAccent: 'text-teal-400',
-    chipBg: 'bg-teal-500/10 text-teal-300 border-teal-500/20',
-    statLabel: 'avg. participation rate',
-    statValue: '91%',
+    agenda: [
+      { type: 'Poll', text: 'Which best describes your role?' },
+      { type: 'Q&A', text: 'Questions during the demo' },
+      { type: 'Poll', text: 'What would you like to see next?' },
+      { type: 'Feedback', text: 'Rate the session' },
+    ],
   },
   {
-    id: 'classrooms',
-    label: 'Classrooms',
-    Icon: GraduationCap,
-    tagline: 'Keep 300 students engaged, every lecture',
-    description:
-      'From timed quizzes to anonymous questions — every student participates, not just the confident ones.',
-    benefits: [
-      'Timed quizzes with a live leaderboard that sparks healthy competition',
-      'Anonymous Q&A so shy students finally ask their questions',
-      'Word clouds for brainstorming, concept checks, and icebreakers',
+    id: 'training',
+    label: 'Training',
+    Icon: Presentation,
+    title: 'Find out what stuck before people leave',
+    body: 'Check understanding while there is still time to explain it again, with timed quizzes and open questions.',
+    points: [
+      'Timed quizzes with points and a live leaderboard',
+      'Correct-answer rates for every question',
+      'Surveys for what to cover next time',
     ],
-    chips: ['Interactive quizzes', 'Anonymous Q&A', 'Word clouds', 'Surveys'],
-    accentFrom: '#8b5cf6', // violet-500
-    accentTo: '#7c3aed',   // violet-600
-    tabAccent: 'text-violet-400',
-    chipBg: 'bg-violet-500/10 text-violet-300 border-violet-500/20',
-    statLabel: 'boost in student participation',
-    statValue: '4×',
-  },
-  {
-    id: 'corporate',
-    label: 'Corporate Events',
-    Icon: Building2,
-    tagline: 'Make every all-hands feel heard',
-    description:
-      "Give every employee a voice — whether they're in the room or dialling in from three time zones away.",
-    benefits: [
-      'Pulse checks measure team sentiment live during leadership updates',
-      'Q&A moderation so executives get quality questions, not just softballs',
-      'Full session analytics ready for the People team before the next day',
+    agenda: [
+      { type: 'Poll', text: 'How confident are you with this topic?' },
+      { type: 'Quiz', text: 'Five questions on part one' },
+      { type: 'Q&A', text: 'What is still unclear?' },
+      { type: 'Survey', text: 'Training follow-up' },
     ],
-    chips: ['Live polls', 'Q&A moderation', 'Surveys', 'Analytics & reports'],
-    accentFrom: '#f97316', // orange-500
-    accentTo: '#f59e0b',   // amber-500
-    tabAccent: 'text-orange-400',
-    chipBg: 'bg-orange-500/10 text-orange-300 border-orange-500/20',
-    statLabel: 'reduction in unanswered questions',
-    statValue: '73%',
   },
   {
     id: 'conferences',
     label: 'Conferences',
     Icon: Mic2,
-    tagline: 'Scale engagement across keynotes and breakouts',
-    description:
-      'QR code joins for 2,000+ attendees. Per-session speaker feedback. Organizer-level analytics — all from one dashboard.',
-    benefits: [
-      'QR code entry — no app install, no account, no friction for any attendee',
-      'Per-session speaker feedback collected automatically after each talk',
-      'Organizer analytics with participation rates across all rooms',
+    title: 'Bring the audience into the talk',
+    body: 'Put a QR code on the first slide. Attendees scan it, and their answers appear on the big screen.',
+    points: [
+      'One code or QR to join from the audience',
+      'Word clouds and polls made for a projector',
+      'Speaker feedback at the end of each session',
     ],
-    chips: ['QR code join', 'Feedback forms', 'Word clouds', 'Analytics'],
-    accentFrom: '#ec4899', // pink-500
-    accentTo: '#f43f5e',   // rose-500
-    tabAccent: 'text-pink-400',
-    chipBg: 'bg-pink-500/10 text-pink-300 border-pink-500/20',
-    statLabel: 'attendees supported per event',
-    statValue: '5,000+',
+    agenda: [
+      { type: 'Word cloud', text: 'What brought you here?' },
+      { type: 'Poll', text: 'Where is your team on this today?' },
+      { type: 'Q&A', text: 'Questions for the speaker' },
+      { type: 'Feedback', text: 'Rate this talk' },
+    ],
+  },
+  {
+    id: 'classrooms',
+    label: 'Classrooms',
+    Icon: GraduationCap,
+    title: 'Hear from the quiet students too',
+    body: 'Students can answer and ask without putting a hand up, so you hear from more than the front row.',
+    points: [
+      'Timed quizzes with a live leaderboard',
+      'Anonymous questions for students who won’t speak up',
+      'Word clouds for recaps and brainstorming',
+    ],
+    agenda: [
+      { type: 'Word cloud', text: 'One thing you remember from last week' },
+      { type: 'Quiz', text: 'Concept check' },
+      { type: 'Q&A', text: 'Questions about the assignment' },
+      { type: 'Poll', text: 'How was the pace today?' },
+    ],
   },
 ] as const;
 
 type UseCaseId = (typeof USE_CASES)[number]['id'];
 
-/* ─── Component ─────────────────────────────────────────────── */
+/** Tab ids double as link targets: the footer links to #use-case-webinars and so on. */
+const HASH_PREFIX = '#use-case-';
+
 export function LandingUseCases() {
-  const [activeId, setActiveId] = useState<UseCaseId>('webinars');
-  const active = USE_CASES.find((u) => u.id === activeId)!;
+  const [activeId, setActiveId] = React.useState<UseCaseId>('all-hands');
+  const tabs = React.useRef<Partial<Record<UseCaseId, HTMLButtonElement | null>>>({});
+  const active = USE_CASES.find((useCase) => useCase.id === activeId) ?? USE_CASES[0];
+
+  React.useEffect(() => {
+    const selectFromHash = () => {
+      const id = window.location.hash.slice(HASH_PREFIX.length);
+      const match = window.location.hash.startsWith(HASH_PREFIX)
+        ? USE_CASES.find((useCase) => useCase.id === id)
+        : undefined;
+      if (match) setActiveId(match.id);
+    };
+    selectFromHash();
+    window.addEventListener('hashchange', selectFromHash);
+    return () => window.removeEventListener('hashchange', selectFromHash);
+  }, []);
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    const index = USE_CASES.findIndex((useCase) => useCase.id === activeId);
+    const last = USE_CASES.length - 1;
+    const next = {
+      ArrowRight: index === last ? 0 : index + 1,
+      ArrowLeft: index === 0 ? last : index - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    const target = next === undefined ? undefined : USE_CASES[next];
+    if (!target) return;
+    event.preventDefault();
+    setActiveId(target.id);
+    tabs.current[target.id]?.focus();
+  };
 
   return (
-    <section
-      id="use-cases"
-      className="scroll-mt-20 border-b border-border bg-surface-canvas"
-    >
-      <div className="mx-auto max-w-container-xl px-6 py-24">
-        {/* Header */}
-        <ScrollReveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow className="mb-3">Built for every room</Eyebrow>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Pulse works wherever your audience is
-            </h2>
-            <p className="mt-4 text-ink-muted">
-              Whether it&apos;s a 30-person webinar or a 2,000-person conference — the same tool,
-              tuned for every context.
-            </p>
-          </div>
-        </ScrollReveal>
+    <section id="use-cases" className="landing-section scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-container-xl px-6">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Use cases"
+            title="One tool for every kind of session"
+            lead="Start with the format you run most often. The activities are the same everywhere."
+            layout="split"
+          />
+        </Reveal>
 
-        {/* Tab strip */}
-        <ScrollReveal delay={80}>
-          <div
-            className="mt-12 flex flex-wrap justify-center gap-2"
-            role="tablist"
-            aria-label="Use cases"
-          >
-            {USE_CASES.map(({ id, label, Icon }) => {
-              const isActive = id === activeId;
-              return (
-                <button
-                  key={id}
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={`panel-${id}`}
-                  id={`tab-${id}`}
-                  onClick={() => setActiveId(id)}
-                  className={`
-                    inline-flex items-center gap-2 rounded-full border px-5 py-2.5
-                    text-sm font-semibold transition-all duration-200
-                    ${
-                      isActive
-                        ? 'border-brand/40 bg-brand-subtle text-brand-subtle-text shadow-sm'
-                        : 'border-border bg-surface-card text-ink-muted hover:border-brand/20 hover:bg-surface-raised hover:text-ink-primary'
-                    }
-                  `}
-                >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        </ScrollReveal>
-
-        {/* Content panel — cross-fades on tab switch */}
         <div
-          key={activeId}
-          id={`panel-${activeId}`}
-          role="tabpanel"
-          aria-labelledby={`tab-${activeId}`}
-          className="mt-10 animate-tab-fade"
+          role="tablist"
+          aria-label="Use cases"
+          onKeyDown={onKeyDown}
+          className="mt-10 flex flex-wrap gap-2"
         >
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-center lg:gap-16">
-            {/* Left: text */}
-            <div>
-              {/* Icon + tagline */}
-              <div className="flex items-start gap-4">
-                <div
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-sm"
-                  style={{
-                    background: `linear-gradient(135deg, ${active.accentFrom}, ${active.accentTo})`,
-                  }}
-                >
-                  <active.Icon className="h-6 w-6 text-white" aria-hidden="true" />
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold tracking-tight sm:text-2xl">
-                    {active.tagline}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-ink-muted">
-                    {active.description}
-                  </p>
-                </div>
-              </div>
-
-              {/* Benefits */}
-              <ul className="mt-8 space-y-4">
-                {active.benefits.map((b) => (
-                  <li key={b} className="flex items-start gap-3">
-                    <CheckCircle2
-                      className="mt-0.5 h-5 w-5 shrink-0 text-brand"
-                      aria-hidden="true"
-                    />
-                    <span className="text-sm leading-6">{b}</span>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Activity chips */}
-              <div className="mt-8 flex flex-wrap gap-2">
-                <span className="text-xs font-medium text-ink-muted self-center mr-1">
-                  Activities used:
-                </span>
-                {active.chips.map((chip) => (
-                  <span
-                    key={chip}
-                    className={`rounded-full border px-3 py-1 text-xs font-semibold ${active.chipBg}`}
-                  >
-                    {chip}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Right: stat card + visual */}
-            <div className="flex flex-col gap-4">
-              {/* Big stat */}
-              <div
-                className="relative overflow-hidden rounded-2xl border border-border bg-surface-card p-8 shadow-sm"
+          {USE_CASES.map(({ id, label, Icon }) => {
+            const selected = id === activeId;
+            return (
+              <button
+                key={id}
+                ref={(node) => {
+                  tabs.current[id] = node;
+                }}
+                type="button"
+                role="tab"
+                id={`use-case-${id}`}
+                aria-selected={selected}
+                aria-controls="use-case-panel"
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActiveId(id)}
+                className={cn(
+                  'inline-flex min-h-11 scroll-mt-28 items-center gap-2 rounded-full border px-4 text-sm font-semibold transition-colors',
+                  selected
+                    ? 'border-brand bg-brand-subtle text-brand-subtle-text'
+                    : 'border-border bg-surface-card text-ink-secondary hover:border-[var(--border-strong)] hover:text-ink-primary',
+                )}
               >
-                {/* Gradient glow in corner */}
-                <div
-                  className="pointer-events-none absolute -right-8 -top-8 h-40 w-40 rounded-full blur-3xl opacity-20"
-                  style={{
-                    background: `radial-gradient(circle, ${active.accentFrom}, transparent)`,
-                  }}
-                />
-                <div
-                  className="font-display text-6xl font-extrabold tracking-tight"
-                  style={{
-                    background: `linear-gradient(135deg, ${active.accentFrom}, ${active.accentTo})`,
-                    WebkitBackgroundClip: 'text',
-                    WebkitTextFillColor: 'transparent',
-                  }}
-                >
-                  {active.statValue}
-                </div>
-                <p className="mt-2 text-sm font-medium text-ink-muted">
-                  {active.statLabel}
-                </p>
-              </div>
+                <Icon className="h-4 w-4" aria-hidden="true" />
+                {label}
+              </button>
+            );
+          })}
+        </div>
 
-              {/* Mini feature list card */}
-              <div className="rounded-2xl border border-border bg-surface-raised p-6">
-                <p className="mb-4 text-xs font-semibold uppercase tracking-wider text-ink-muted">
-                  What&apos;s available for {active.label.toLowerCase()}
-                </p>
-                <ul className="space-y-2.5">
-                  {active.chips.map((chip, i) => (
-                    <li key={chip} className="flex items-center gap-3">
-                      <span
-                        className="h-2 w-2 rounded-full"
-                        style={{
-                          background: i === 0 ? active.accentFrom : i === 1 ? active.accentTo : 'var(--surface-canvas)',
-                          border: i >= 2 ? `2px solid ${active.accentFrom}` : 'none',
-                          opacity: i >= 2 ? 0.6 : 1,
-                        }}
-                      />
-                      <span className="text-sm">{chip}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+        <div
+          key={active.id}
+          id="use-case-panel"
+          role="tabpanel"
+          aria-labelledby={`use-case-${active.id}`}
+          tabIndex={0}
+          className="landing-panel-in mt-8 grid gap-10 rounded-sm lg:grid-cols-2 lg:gap-16"
+        >
+          <div>
+            <h3 className="text-2xl font-bold">{active.title}</h3>
+            <p className="mt-3 max-w-xl leading-relaxed text-ink-muted">{active.body}</p>
+            <ul className="mt-6 space-y-3">
+              {active.points.map((point) => (
+                <li key={point} className="flex gap-3">
+                  <Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-xl border border-border bg-surface-card p-6 shadow-sm">
+            <p className="text-sm font-semibold text-ink-muted">Sample agenda</p>
+            <ol className="mt-4 divide-y divide-border">
+              {active.agenda.map((item, index) => (
+                <li key={item.text} className="flex gap-4 py-3.5 last:pb-0">
+                  <span className="w-4 shrink-0 font-mono text-sm leading-6 text-ink-muted">
+                    {index + 1}
+                  </span>
+                  <span>
+                    <span className="block text-sm font-semibold text-brand">{item.type}</span>
+                    <span className="block">{item.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
       </div>

@@ -11,7 +11,7 @@ export default function TermsOfServicePage() {
       <h1 className="text-3xl font-bold tracking-tight mb-8">Terms of Service</h1>
       
       <p className="text-muted-foreground mb-8">
-        Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+        Last updated: July 16, 2026
       </p>
 
       <section className="mb-8">

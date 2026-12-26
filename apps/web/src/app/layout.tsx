@@ -2,18 +2,31 @@ import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Toaster } from '@/components/ui/toaster';
+import { fontVariables } from '@/lib/fonts';
 import { Providers } from '@/lib/providers';
+import { SITE_URL } from '@/lib/site';
 import type { Theme, ResolvedTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Pulse — turn any audience into a conversation',
     template: '%s · Pulse',
   },
   description:
     'Pulse runs live polls, Q&A, quizzes, word clouds, and feedback. Your audience joins from any phone with a code — no app, no login.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Pulse',
+    title: 'Hear from the whole room',
+    description:
+      'Live polls, Q&A, quizzes, word clouds and surveys. Everyone answers from their phone, with no app and no account.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+  },
   icons: {
     icon: '/brand/pulse-logomark.svg',
   },
@@ -59,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn(initialResolvedTheme === 'dark' && 'dark')}
+      className={cn(fontVariables, initialResolvedTheme === 'dark' && 'dark')}
       data-theme={initialTheme}
       data-resolved-theme={initialResolvedTheme}
     >

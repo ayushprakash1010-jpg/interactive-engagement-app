@@ -1,212 +1,166 @@
 'use client';
 
-import { useState } from 'react';
+import * as React from 'react';
 import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
-import { Eyebrow } from '@/components/pulse';
-import { ScrollReveal, StaggerContainer } from './landing-animations';
+import { SALES_HREF, SIGNUP_HREF } from '@/lib/site';
+import { cn } from '@/lib/utils';
+import { Count } from './motion/count';
+import { Reveal } from './motion/reveal';
+import { SectionHeading } from './section-heading';
 
-const SIGNUP_HREF = '/api/auth/signup?returnTo=/dashboard';
-
+/**
+ * Limits match apps/api/src/billing/plan-config.ts. List only what exists.
+ * Pro is left out until it has a feature of its own: today it adds nothing to
+ * Basic. The plan itself is unchanged in the API and on the billing page.
+ */
 const PLANS = [
   {
     name: 'Free',
     monthlyPrice: 0,
-    cadence: 'forever',
-    blurb: 'For trying it out and small sessions.',
+    blurb: 'For trying Pulse with a small group.',
     features: [
-      'Up to 50 participants / mo',
-      '10 AI requests / mo',
-      'Basic analytics',
-      'Standard polling',
+      'Up to 50 participants a month',
+      '25 AI requests a month',
+      'Live polls, Q&A, quizzes, word clouds and surveys',
+      'Live results on the big screen',
     ],
-    cta: 'Start here',
+    cta: 'Start free',
     href: SIGNUP_HREF,
-    highlighted: false,
+    primary: true,
   },
   {
     name: 'Basic',
     monthlyPrice: 499,
-    cadence: 'per host / month',
-    blurb: 'For individuals and small groups.',
+    blurb: 'For people who host regularly.',
     features: [
-      'Unlimited participants',
-      'Unlimited AI requests',
-      'Basic analytics',
-      'Data exports (CSV/PDF)',
+      'No monthly participant limit',
+      'No monthly AI limit',
+      'Q&A moderation and analytics',
+      'CSV and PDF exports',
     ],
-    cta: 'Start free trial',
+    cta: 'Get started',
     href: SIGNUP_HREF,
-    highlighted: false,
-  },
-  {
-    name: 'Pro',
-    monthlyPrice: 999,
-    cadence: 'per host / month',
-    blurb: 'For regular hosts and growing teams.',
-    features: [
-      'Everything in Basic',
-      'Q&A moderation',
-      'Custom branding',
-      'Advanced analytics',
-    ],
-    cta: 'Start free trial',
-    href: SIGNUP_HREF,
-    highlighted: true,
   },
   {
     name: 'Enterprise',
     monthlyPrice: null,
-    cadence: 'custom',
-    blurb: 'For organizations with SSO and scale needs.',
-    features: [
-      'Everything in Pro',
-      'Priority support',
-      'SSO / SAML',
-      'Org-level analytics',
-      'SLA & onboarding',
-    ],
+    blurb: 'For organizations with their own requirements.',
+    features: ['Everything in Basic', 'SSO (SAML) set up on request'],
     cta: 'Contact sales',
-    href: '#',
-    highlighted: false,
+    href: SALES_HREF,
   },
-] as const;
+];
 
 const ANNUAL_DISCOUNT = 0.8; // 20% off
 
-function formatPrice(monthly: number, isAnnual: boolean): string {
-  const price = isAnnual ? Math.round(monthly * ANNUAL_DISCOUNT) : monthly;
-  return `₹${price.toLocaleString('en-IN')}`;
-}
+const rupees = (amount: number) => `₹${amount.toLocaleString('en-IN')}`;
 
 export function LandingPricing() {
-  const [isAnnual, setIsAnnual] = useState(false);
+  const [annual, setAnnual] = React.useState(false);
 
   return (
-    <section id="pricing" className="scroll-mt-20 border-t border-border bg-surface-raised">
-      <div className="mx-auto max-w-container-xl px-6 py-24">
-        {/* Header */}
-        <ScrollReveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow className="mb-3">Pricing</Eyebrow>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Simple, transparent pricing
-            </h2>
-            <p className="mt-4 text-ink-muted">Start free. Upgrade when your audience grows.</p>
-
-            {/* Monthly / Annual toggle */}
-            <div className="mt-8 inline-flex items-center gap-3 rounded-full border border-border bg-surface-card p-1 shadow-xs">
+    <section id="pricing" className="landing-section scroll-mt-16 border-t border-border">
+      <div className="mx-auto max-w-container-xl px-6">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Pricing"
+            title="Start free, then pay per host"
+            lead="Participants never pay, and never need an account."
+            layout="centered"
+          />
+          <div
+            role="group"
+            aria-label="Billing period"
+            className="relative mx-auto mt-8 grid w-fit grid-cols-2 rounded-full border border-border bg-surface-card p-1"
+          >
+            <span
+              aria-hidden="true"
+              data-side={annual ? 'right' : 'left'}
+              className="landing-toggle absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-brand"
+            />
+            {[
+              { label: 'Monthly', value: false },
+              { label: 'Annual, save 20%', value: true },
+            ].map((option) => (
               <button
-                onClick={() => setIsAnnual(false)}
-                className={`rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 ${
-                  !isAnnual
-                    ? 'bg-brand text-brand-foreground shadow-sm'
-                    : 'text-ink-muted hover:text-ink-primary'
-                }`}
-                aria-pressed={!isAnnual}
-              >
-                Monthly
-              </button>
-              <button
-                onClick={() => setIsAnnual(true)}
-                className={`relative rounded-full px-5 py-2 text-sm font-semibold transition-all duration-200 ${
-                  isAnnual
-                    ? 'bg-brand text-brand-foreground shadow-sm'
-                    : 'text-ink-muted hover:text-ink-primary'
-                }`}
-                aria-pressed={isAnnual}
-              >
-                Annual
-                {/* Save 20% badge */}
-                <span className="absolute -right-2 -top-3 rounded-full bg-success px-2 py-0.5 text-[10px] font-bold text-white shadow-sm">
-                  -20%
-                </span>
-              </button>
-            </div>
-          </div>
-        </ScrollReveal>
-
-        {/* Plan cards */}
-        <StaggerContainer
-          staggerMs={100}
-          baseDelay={100}
-          className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:items-stretch"
-        >
-          {PLANS.map((plan) => (
-            <Card
-              key={plan.name}
-              className={
-                plan.highlighted
-                  ? 'pro-glow-card relative rounded-xl border-2 border-brand bg-surface-card shadow-xl h-full flex flex-col'
-                  : 'relative rounded-xl border border-border bg-surface-card shadow-xs h-full flex flex-col transition duration-base hover:shadow-md hover:-translate-y-0.5'
-              }
-            >
-              {plan.highlighted && (
-                <span className="absolute -top-3 left-6 rounded-full bg-brand px-3 py-1 text-xs font-semibold text-brand-foreground shadow-sm">
-                  Most popular
-                </span>
-              )}
-              <CardContent className="flex h-full flex-col p-6">
-                <div>
-                  <h3 className="text-xl font-semibold">{plan.name}</h3>
-                  <p className="mt-2 min-h-10 text-sm leading-6 text-ink-muted">{plan.blurb}</p>
-                </div>
-
-                {/* Price */}
-                <div className="mt-6 flex items-baseline gap-2">
-                  {plan.monthlyPrice === null ? (
-                    <span className="font-display text-3xl font-bold tracking-tight">
-                      Let&apos;s talk
-                    </span>
-                  ) : plan.monthlyPrice === 0 ? (
-                    <span className="font-display text-4xl font-bold tracking-tight">₹0</span>
-                  ) : (
-                    <span
-                      className="font-display text-4xl font-bold tracking-tight tabular-nums transition-all duration-300"
-                      key={`${plan.name}-${isAnnual}`}
-                      style={{ animation: 'price-flip 250ms cubic-bezier(0.16,1,0.3,1) both' }}
-                    >
-                      {formatPrice(plan.monthlyPrice, isAnnual)}
-                    </span>
-                  )}
-                  <span className="text-sm text-ink-muted">
-                    {plan.monthlyPrice !== null && plan.monthlyPrice !== 0
-                      ? isAnnual
-                        ? 'per host / month, billed annually'
-                        : plan.cadence
-                      : plan.cadence}
-                  </span>
-                </div>
-
-                {/* Savings callout for annual */}
-                {isAnnual && plan.monthlyPrice !== null && plan.monthlyPrice > 0 && (
-                  <p className="mt-1 text-xs font-medium text-success">
-                    Save ₹{Math.round(plan.monthlyPrice * 0.2 * 12).toLocaleString('en-IN')} / year
-                  </p>
+                key={option.label}
+                type="button"
+                aria-pressed={annual === option.value}
+                onClick={() => setAnnual(option.value)}
+                className={cn(
+                  'relative min-h-11 rounded-full px-5 text-sm font-semibold transition-colors duration-200',
+                  annual === option.value
+                    ? 'text-brand-foreground'
+                    : 'text-ink-muted hover:text-ink-primary',
                 )}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
+        <Reveal stagger className="mt-12 grid gap-4 md:grid-cols-3">
+          {PLANS.map((plan) => {
+            const price =
+              plan.monthlyPrice === null
+                ? null
+                : annual
+                  ? Math.round(plan.monthlyPrice * ANNUAL_DISCOUNT)
+                  : plan.monthlyPrice;
+            const saving = plan.monthlyPrice && price ? (plan.monthlyPrice - price) * 12 : 0;
+
+            return (
+              <div
+                key={plan.name}
+                className="flex flex-col rounded-xl border border-border bg-surface-card p-6 md:p-5 lg:p-6"
+              >
+                <h3 className="text-xl font-semibold">{plan.name}</h3>
+                <p className="mt-2 text-sm leading-6 text-ink-muted md:min-h-12 xl:min-h-0">
+                  {plan.blurb}
+                </p>
+
+                <p className="mt-5 flex items-baseline gap-2">
+                  <span className="font-display text-4xl font-bold tracking-tight tabular-nums">
+                    {price === null ? 'Custom' : <Count value={price} prefix="₹" />}
+                  </span>
+                  {price ? (
+                    <span className="whitespace-nowrap text-sm text-ink-muted md:text-xs lg:text-sm">
+                      per host / month
+                    </span>
+                  ) : null}
+                </p>
+                {/* Takes up a line even when empty, so the buttons in a row stay level. */}
+                <p className="mt-1 min-h-5 text-sm text-ink-muted md:min-h-10 lg:min-h-5 max-md:empty:hidden">
+                  {saving > 0
+                    ? `Billed annually, saves ${rupees(saving)} a year`
+                    : price
+                      ? 'Billed monthly'
+                      : null}
+                </p>
 
                 <Button
                   asChild
-                  className="mt-6 w-full"
                   size="lg"
-                  variant={plan.highlighted ? 'default' : 'outline'}
+                  variant={plan.primary ? 'default' : 'outline'}
+                  className="mt-5 w-full"
                 >
                   <a href={plan.href}>{plan.cta}</a>
                 </Button>
 
-                <ul className="mt-6 space-y-3 flex-1">
+                <ul className="mt-6 space-y-3 text-sm leading-6">
                   {plan.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2 text-sm">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-brand" />
-                      <span>{feature}</span>
+                    <li key={feature} className="flex gap-2.5">
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-brand" aria-hidden="true" />
+                      {feature}
                     </li>
                   ))}
                 </ul>
-              </CardContent>
-            </Card>
-          ))}
-        </StaggerContainer>
+              </div>
+            );
+          })}
+        </Reveal>
       </div>
     </section>
   );
