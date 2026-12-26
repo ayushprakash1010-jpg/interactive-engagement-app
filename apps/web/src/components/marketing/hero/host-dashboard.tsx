@@ -24,7 +24,7 @@ export function VoteTotal({ frame }: { frame: Frame }) {
 
 /**
  * The host's view of the same poll. Decorative: the figure caption describes it.
- * Below the header its left edge sits behind the phone, so content starts to the right of it.
+ * Its left edge sits behind the phone, so all text starts to the right of the phone.
  */
 export function HostDashboard({ frame, signal }: { frame: Frame; signal: number | null }) {
   const percents = percentages(frame.votes);
@@ -39,7 +39,7 @@ export function HostDashboard({ frame, signal }: { frame: Frame; signal: number 
       className="landing-dashboard overflow-hidden rounded-xl border border-border bg-surface-card shadow-xl"
       data-hidden={frame.hidden}
     >
-      <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-3.5">
+      <div className="landing-dashboard-row flex items-center justify-between gap-4 border-b border-border py-3.5">
         <div className="min-w-0">
           <div className="flex items-center gap-2 text-xs font-semibold text-ink-muted">
             <LiveDot live={false} sizeClass="h-2 w-2" />
