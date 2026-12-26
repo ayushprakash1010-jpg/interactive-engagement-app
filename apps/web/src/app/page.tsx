@@ -94,7 +94,7 @@ export default function LandingPage() {
           <div className="landing-section mx-auto max-w-container-xl px-6 text-center">
             <h2 className="landing-h2 mx-auto max-w-2xl">Ask your next room a question</h2>
             <p className="mx-auto mt-4 max-w-xl text-lg text-ink-muted">
-              Create an event, share the code, and see who answers.
+              Create an event, share the code, and see what the room thinks.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild size="xl" className="w-full sm:w-auto">
