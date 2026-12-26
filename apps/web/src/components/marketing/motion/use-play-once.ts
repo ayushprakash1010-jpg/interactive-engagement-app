@@ -8,9 +8,13 @@ import { useCanPlay, useSceneClock } from './use-scene-clock';
  * step until it is replayed. The last step is also what the server renders and
  * what people who prefer reduced motion see, so it has to stand on its own.
  */
-export function usePlayOnce(ref: React.RefObject<Element>, marks: readonly number[]) {
+export function usePlayOnce(
+  ref: React.RefObject<Element>,
+  marks: readonly number[],
+  options?: { early?: boolean },
+) {
   const last = marks.length - 1;
-  const { canPlay, reduced } = useCanPlay(ref);
+  const { canPlay, reduced } = useCanPlay(ref, options);
   const [armed, setArmed] = React.useState(false);
   const [asked, setAsked] = React.useState(false);
 

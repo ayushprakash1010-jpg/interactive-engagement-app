@@ -30,8 +30,8 @@
   clip-path: inset(0 0 0 0);
   transition: clip-path 1200ms var(--ease-standard);
 }
-.preview-chart[data-shown='false'] {
-  clip-path: inset(0 100% 0 0);
+.preview-chart[data-done='false'] {
+  clip-path: inset(0 45% 0 0);
   transition: none;
 }
 

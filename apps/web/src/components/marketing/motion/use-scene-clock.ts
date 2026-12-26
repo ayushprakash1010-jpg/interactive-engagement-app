@@ -54,8 +54,16 @@ export function useSceneClock({
   return { step, visit, goTo };
 }
 
-/** Whether a stage may move: on screen, in a visible tab, and motion allowed. */
-export function useCanPlay(ref: React.RefObject<Element>) {
+/** A quarter of it is showing. */
+const IN_VIEW = { threshold: 0.25 };
+/** It is about to scroll into view. */
+const NEARLY_IN_VIEW = { rootMargin: '0px 0px 20% 0px' };
+
+/**
+ * Whether a stage may move: on screen, in a visible tab, and motion allowed.
+ * With `early` it counts as on screen just before it gets there.
+ */
+export function useCanPlay(ref: React.RefObject<Element>, { early = false } = {}) {
   const [state, setState] = React.useState({ onScreen: false, tabVisible: true, reduced: false });
 
   React.useEffect(() => {
@@ -68,7 +76,7 @@ export function useCanPlay(ref: React.RefObject<Element>) {
     const onTab = () => update({ tabVisible: !document.hidden });
     const observer = new IntersectionObserver(
       ([entry]) => update({ onScreen: Boolean(entry?.isIntersecting) }),
-      { threshold: 0.25 },
+      early ? NEARLY_IN_VIEW : IN_VIEW,
     );
 
     onMotion();
@@ -81,7 +89,7 @@ export function useCanPlay(ref: React.RefObject<Element>) {
       motion.removeEventListener('change', onMotion);
       document.removeEventListener('visibilitychange', onTab);
     };
-  }, [ref]);
+  }, [early, ref]);
 
   return { canPlay: state.onScreen && state.tabVisible && !state.reduced, reduced: state.reduced };
 }

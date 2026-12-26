@@ -4,8 +4,9 @@ import { Count } from '@/components/marketing/motion/count';
 import { cn } from '@/lib/utils';
 
 /**
- * Small working pictures of each activity. Every step is a complete frame and
- * the last one is the resting state. Decorative: the text beside them says it all.
+ * Small working pictures of each activity. Every step is a complete frame: the
+ * first already has something in it, for anyone who gets there before it plays,
+ * and the last is the resting state. Decorative: the text beside them says it all.
  */
 
 export interface Preview {
@@ -20,14 +21,14 @@ const at = <T,>(frames: readonly T[], step: number): T =>
 /* ---- Live polls: a rating, to show a poll isn't always a list of options ---- */
 
 const RATINGS = [
-  [0, 0, 0, 0, 0],
-  [0, 1, 3, 7, 4],
+  [0, 1, 2, 4, 2],
+  [0, 2, 4, 11, 7],
   [1, 2, 6, 19, 14],
 ] as const;
 const RATING_MAX = 19;
 
 export const pollPreview: Preview = {
-  marks: [0, 600, 1700],
+  marks: [0, 400, 1400],
   View: ({ step }) => {
     const votes = at(RATINGS, step);
     const total = votes.reduce<number>((sum, count) => sum + count, 0);
@@ -169,21 +170,21 @@ export const quizPreview: Preview = {
 /* ---- Word clouds: common answers grow ---- */
 
 const WORDS = [
-  { text: 'curious', from: 1, className: 'text-lg text-ink-secondary' },
-  { text: 'focused', from: 1, className: 'text-[2.5rem] font-bold text-brand' },
-  { text: 'ready', from: 2, className: 'text-2xl font-semibold text-ink-primary' },
-  { text: 'calm', from: 3, className: 'text-base text-ink-muted' },
-  { text: 'hopeful', from: 2, className: 'text-xl font-semibold text-ink-primary' },
-  { text: 'busy', from: 3, className: 'text-lg text-ink-secondary' },
+  { text: 'curious', from: 0, className: 'text-lg text-ink-secondary' },
+  { text: 'focused', from: 0, className: 'text-[2.5rem] font-bold text-brand' },
+  { text: 'ready', from: 1, className: 'text-2xl font-semibold text-ink-primary' },
+  { text: 'calm', from: 2, className: 'text-base text-ink-muted' },
+  { text: 'hopeful', from: 1, className: 'text-xl font-semibold text-ink-primary' },
+  { text: 'busy', from: 2, className: 'text-lg text-ink-secondary' },
 ];
 
 export const wordCloudPreview: Preview = {
-  marks: [0, 400, 1200, 2000],
+  marks: [0, 500, 1300],
   View: ({ step }) => (
     <div className="flex h-full min-h-36 flex-wrap content-center items-baseline justify-center gap-x-4 gap-y-1 font-display leading-tight">
       {WORDS.map(({ text, from, className }) => {
         // The leading word keeps growing as more people send it.
-        const scale = step < from ? 0.6 : text === 'focused' ? [0.6, 0.62, 0.8, 1][step] : 1;
+        const scale = step < from ? 0.6 : text === 'focused' ? [0.62, 0.8, 1][step] : 1;
         return (
           <span
             key={text}
@@ -256,26 +257,26 @@ export const surveyPreview: Preview = {
   },
 };
 
-/* ---- Analytics: the labels are the ones on the real report ---- */
+/* ---- Analytics: a session filling in. The labels are the ones on the real report ---- */
 
 const STATS = [
-  { label: 'Participants', value: 128 },
-  { label: 'Participation rate', value: 94, suffix: '%' },
-  { label: 'Total responses', value: 412 },
-  { label: 'Questions asked', value: 23 },
+  { label: 'Participants', early: 96, value: 128 },
+  { label: 'Participation rate', early: 82, value: 94, suffix: '%' },
+  { label: 'Total responses', early: 268, value: 412 },
+  { label: 'Questions asked', early: 15, value: 23 },
 ];
 const TIMELINE =
   'M0 92C40 90 52 32 96 32S150 76 190 76 250 20 296 20 350 62 388 62 440 14 490 14 560 46 600 40';
 
 export const analyticsPreview: Preview = {
-  marks: [0, 500],
+  marks: [0, 250],
   View: ({ step }) => (
     <div>
       <div className="grid grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-4">
         {STATS.map((stat) => (
           <div key={stat.label}>
             <p className="font-display text-2xl font-bold tracking-tight">
-              <Count value={step === 0 ? 0 : stat.value} suffix={stat.suffix} />
+              <Count value={step === 0 ? stat.early : stat.value} suffix={stat.suffix} />
             </p>
             <p className="mt-0.5 text-xs text-ink-muted">{stat.label}</p>
           </div>
@@ -287,7 +288,7 @@ export const analyticsPreview: Preview = {
           viewBox="0 0 600 104"
           preserveAspectRatio="none"
           className="preview-chart mt-2 h-24 w-full"
-          data-shown={step > 0}
+          data-done={step > 0}
         >
           <path d={`${TIMELINE}V104H0Z`} fill="var(--brand-subtle)" />
           <path

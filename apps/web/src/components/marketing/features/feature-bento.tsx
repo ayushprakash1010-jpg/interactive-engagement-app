@@ -93,7 +93,7 @@ export function FeatureBento() {
 
 function Tile({ icon: Icon, title, body, preview, className, wide }: Feature) {
   const ref = React.useRef<HTMLDivElement>(null);
-  const { step, done, canReplay, replay } = usePlayOnce(ref, preview.marks);
+  const { step, done, canReplay, replay } = usePlayOnce(ref, preview.marks, { early: true });
   const replayIfDone = () => {
     if (canReplay && done) replay();
   };
