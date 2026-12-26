@@ -1,11 +1,11 @@
 /* ============================================================
  * Pulse Design System — app entry
  * Token files live in src/styles/pulse (copied from the DS, no external refs).
- * Import order matters: fonts → tokens, then Tailwind, then base element rules.
+ * Webfonts come from src/lib/fonts.ts (next/font).
+ * Import order matters: tokens, then Tailwind, then base element rules.
  * (We import the token files individually rather than the aggregate styles.css
  *  so base element rules land in @layer base AFTER Tailwind's preflight.)
  * ============================================================ */
-@import '../styles/pulse/tokens/fonts.css';
 @import '../styles/pulse/tokens/colors.css';
 @import '../styles/pulse/tokens/typography.css';
 @import '../styles/pulse/tokens/spacing.css';
