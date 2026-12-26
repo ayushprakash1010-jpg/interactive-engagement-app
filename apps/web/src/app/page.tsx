@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { AIBadge } from '@/components/pulse';
 import { Button } from '@/components/ui/button';
-import { AIShowcase } from '@/components/marketing/ai-showcase';
+import { AIStudio } from '@/components/marketing/ai/ai-studio';
 import { FeatureBento } from '@/components/marketing/features/feature-bento';
 import { Hero } from '@/components/marketing/hero/hero';
 import { LandingFaq } from '@/components/marketing/landing-faq';
@@ -71,7 +71,7 @@ export default function LandingPage() {
               </p>
             </Reveal>
             <Reveal>
-              <AIShowcase />
+              <AIStudio />
             </Reveal>
           </div>
         </section>

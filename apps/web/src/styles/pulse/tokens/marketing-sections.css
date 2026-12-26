@@ -61,6 +61,19 @@
 [data-reached='false'] .steps-item { opacity: 0; transform: translateY(12px); }
 [data-reached='false'] .steps-bar { transform: translateX(-100%); }
 
+/* ---- AI Studio --------------------------------------------------------- */
+.agenda-item {
+  transition:
+    transform var(--dur-scene) var(--ease-out),
+    opacity var(--dur-base) linear;
+}
+.agenda-item[data-shown='false'] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pulse-landing :is(
     .preview-move, .preview-timer, .preview-word, .preview-panel, .preview-chart,
