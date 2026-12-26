@@ -132,6 +132,17 @@
 .landing-section {
   padding-block: var(--landing-section);
 }
+/* Sections meant to be seen whole on a laptop, below the header. The space
+   around them follows the height of the window, up to the usual rhythm. */
+@media (min-width: 1024px) {
+  #story { --fit-grow: 0.14; }
+  #integrations { --fit-grow: 0.3; }
+  .landing-fit {
+    --fit-pad: clamp(1.5rem, 1.5rem + (100vh - 40rem) * var(--fit-grow), var(--landing-section));
+    --fit-gap: clamp(1.25rem, 3.4vh, 2.5rem);
+    padding-block: var(--fit-pad);
+  }
+}
 
 /* ---- Header: clear over the hero, solid once the page moves --------- */
 .landing-header {

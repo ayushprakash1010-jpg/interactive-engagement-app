@@ -73,7 +73,7 @@ export function IntegrationsStrip() {
 const MARKS = [0, ...INTEGRATIONS.map((_, index) => index * 380 + 300)];
 
 /* Matches the row height below, so the lines meet the middle of each row unscaled. */
-const ROW = 92;
+const ROW = 76;
 const FAN = { width: 168, height: ROW * INTEGRATIONS.length };
 
 const branch = (index: number) => {
@@ -92,7 +92,7 @@ export function LandingIntegrations() {
   return (
     <section
       id="integrations"
-      className="landing-section scroll-mt-16 border-t border-border bg-surface-raised"
+      className="landing-section landing-fit scroll-mt-16 border-t border-border bg-surface-raised"
     >
       <div className="mx-auto max-w-container-xl px-6">
         <Reveal>
@@ -107,7 +107,7 @@ export function LandingIntegrations() {
         <div
           ref={ref}
           style={{ '--connected': step / INTEGRATIONS.length } as React.CSSProperties}
-          className="hub relative mt-12 lg:grid lg:grid-cols-[auto_168px_1fr] lg:items-center"
+          className="hub relative mt-12 lg:mt-[var(--fit-gap)] lg:grid lg:grid-cols-[auto_168px_1fr] lg:items-center"
         >
           <div aria-hidden="true" className="relative flex items-center gap-3 lg:pl-12">
             <Logomark size={96} className="h-14 w-14 lg:h-24 lg:w-24" />
@@ -155,11 +155,11 @@ export function LandingIntegrations() {
               <li
                 key={name}
                 onPointerEnter={(event) => event.pointerType === 'mouse' && send(index)}
-                className="flex items-center lg:h-[92px]"
+                className="flex items-center lg:h-[76px]"
               >
                 <div
                   data-on={step > index}
-                  className="hub-row grid w-full grid-cols-[2.5rem_1fr] items-center gap-x-4 gap-y-1 rounded-xl border bg-surface-card px-4 py-3.5 sm:grid-cols-[2.5rem_1fr_auto] lg:px-5"
+                  className="hub-row grid w-full grid-cols-[2.5rem_1fr] items-center gap-x-4 gap-y-1 rounded-xl border bg-surface-card px-4 py-3.5 sm:grid-cols-[2.5rem_1fr_auto] lg:px-5 lg:py-2"
                 >
                   <Icon className="h-9 w-9" />
                   <div>
