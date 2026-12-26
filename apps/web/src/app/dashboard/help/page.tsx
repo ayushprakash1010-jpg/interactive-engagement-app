@@ -47,6 +47,7 @@ import {
   useVideoModal,
 } from '@/components/ui';
 import { useToast } from '@/components/ui/use-toast';
+import { SALES_EMAIL } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import { useFeatureFlags } from '@/lib/use-feature-flags';
 import { getVideoByFeature } from '@/lib/tutorial-videos';
@@ -704,21 +705,21 @@ export default function HelpCenterPage() {
                     title: 'Report a bug',
                     description: 'Share reproducible issues with event setup or delivery.',
                     icon: Bug,
-                    action: 'mailto:support@pulse.com?subject=Bug%20Report',
+                    action: `mailto:${SALES_EMAIL}?subject=Bug%20Report`,
                     actionLabel: 'Send email',
                   },
                   {
                     title: 'Request a feature',
                     description: 'Suggest improvements for host workflows or AI tools.',
                     icon: Lightbulb,
-                    action: 'mailto:support@pulse.com?subject=Feature%20Request',
+                    action: `mailto:${SALES_EMAIL}?subject=Feature%20Request`,
                     actionLabel: 'Send email',
                   },
                   {
                     title: 'Contact support',
                     description: 'Reach the product team for general assistance.',
                     icon: Send,
-                    action: 'mailto:support@pulse.com?subject=Support%20Request',
+                    action: `mailto:${SALES_EMAIL}?subject=Support%20Request`,
                     actionLabel: 'Send email',
                   },
                 ].map((item) => {
