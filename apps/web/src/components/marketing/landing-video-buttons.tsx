@@ -20,7 +20,7 @@ export function LandingDemoButton() {
     <>
       <Button
         size="xl"
-        variant="ghost"
+        variant="outline"
         onClick={() => openVideo(video)}
         id="landing-watch-demo-btn"
       >
