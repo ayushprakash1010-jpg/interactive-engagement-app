@@ -109,6 +109,57 @@
   }
 }
 
+/* ---- Pricing toggle ---------------------------------------------------- */
+/* A real spring (stiffness 520, damping 40): quick, and 0.3% past its target
+   at most. Browsers without linear() get the nearest plain curve. */
+.landing-toggle { transition: transform 373ms cubic-bezier(0.2, 0.8, 0.3, 1); }
+.landing-toggle[data-side='right'] { transform: translateX(100%); }
+@supports (transition-timing-function: linear(0, 1)) {
+  .landing-toggle {
+    transition-timing-function: linear(
+      0, 0.085, 0.258, 0.444, 0.608, 0.738, 0.834, 0.901, 0.944, 0.972,
+      0.988, 0.997, 1.001, 1.003, 1.003, 1.003, 1.002, 1.002, 1
+    );
+  }
+}
+
+/* ---- FAQ --------------------------------------------------------------- */
+/* The row grows to its content, so long answers are never cut off. A closed
+   answer is also `visibility: hidden`, which keeps it from screen readers. */
+.landing-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 260ms var(--ease-standard),
+    visibility 0s 260ms;
+}
+.landing-faq-panel[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows 340ms var(--ease-out);
+}
+.landing-faq-panel > * {
+  min-height: 0;
+  overflow: hidden;
+}
+.landing-faq-panel p {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 140ms linear,
+    transform 260ms var(--ease-standard);
+}
+.landing-faq-panel[data-open='true'] p {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 260ms linear 80ms,
+    transform 420ms var(--ease-out) 40ms;
+}
+.landing-faq-chevron { transition: transform 340ms var(--ease-out); }
+[aria-expanded='true'] > .landing-faq-chevron { transform: rotate(180deg); }
+
 @media (prefers-reduced-motion: reduce) {
   .pulse-landing :is(
     .preview-move, .preview-timer, .preview-word, .preview-panel, .preview-chart,

@@ -5,7 +5,15 @@ import * as React from 'react';
 const DURATION = 520;
 
 /** A whole number that counts to its new value instead of jumping. */
-export function Count({ value, suffix = '' }: { value: number; suffix?: string }) {
+export function Count({
+  value,
+  prefix = '',
+  suffix = '',
+}: {
+  value: number;
+  prefix?: string;
+  suffix?: string;
+}) {
   const [shown, setShown] = React.useState(value);
   const from = React.useRef(value);
 
@@ -33,6 +41,7 @@ export function Count({ value, suffix = '' }: { value: number; suffix?: string }
 
   return (
     <span className="tabular-nums">
+      {prefix}
       {shown}
       {suffix}
     </span>

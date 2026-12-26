@@ -236,25 +236,6 @@
   animation: landing-reveal var(--dur-slow) var(--ease-out);
 }
 
-/* FAQ: the row grows to its content, so long answers are never cut off. */
-.landing-faq-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  visibility: hidden;
-  transition:
-    grid-template-rows var(--dur-base) var(--ease-standard),
-    visibility 0s var(--dur-base);
-}
-.landing-faq-panel[data-open='true'] {
-  grid-template-rows: 1fr;
-  visibility: visible;
-  transition: grid-template-rows var(--dur-base) var(--ease-standard);
-}
-.landing-faq-panel > * {
-  min-height: 0;
-  overflow: hidden;
-}
-
 @keyframes landing-ping {
   from { transform: scale(1); opacity: 0.7; }
   to   { transform: scale(3.2); opacity: 0; }

@@ -82,9 +82,7 @@ function FaqItem({ question, answer }: { question: string; answer: React.ReactNo
         >
           {question}
           <ChevronDown
-            className={`h-5 w-5 shrink-0 text-ink-muted transition-transform duration-base ease-standard ${
-              open ? 'rotate-180' : ''
-            }`}
+            className="landing-faq-chevron h-5 w-5 shrink-0 text-ink-muted"
             aria-hidden="true"
           />
         </button>

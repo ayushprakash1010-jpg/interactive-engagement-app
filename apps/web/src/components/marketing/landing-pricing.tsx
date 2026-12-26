@@ -5,13 +5,14 @@ import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SALES_HREF, SIGNUP_HREF } from '@/lib/site';
 import { cn } from '@/lib/utils';
+import { Count } from './motion/count';
 import { Reveal } from './motion/reveal';
 import { SectionHeading } from './section-heading';
 
 /**
- * Limits match apps/api/src/billing/plan-config.ts. List only what exists:
- * Pro has no feature of its own yet, so its card says so instead of selling
- * custom branding (not built) or features Basic hosts already have.
+ * Limits match apps/api/src/billing/plan-config.ts. List only what exists.
+ * Pro is left out until it has a feature of its own: today it adds nothing to
+ * Basic. The plan itself is unchanged in the API and on the billing page.
  */
 const PLANS = [
   {
@@ -42,18 +43,10 @@ const PLANS = [
     href: SIGNUP_HREF,
   },
   {
-    name: 'Pro',
-    monthlyPrice: 999,
-    blurb: 'Pro-only features are still in development.',
-    features: ['Everything in Basic'],
-    cta: 'Get started',
-    href: SIGNUP_HREF,
-  },
-  {
     name: 'Enterprise',
     monthlyPrice: null,
     blurb: 'For organizations with their own requirements.',
-    features: ['Everything in Pro', 'Priority support', 'SSO (SAML) set up on request'],
+    features: ['Everything in Basic', 'SSO (SAML) set up on request'],
     cta: 'Contact sales',
     href: SALES_HREF,
   },
@@ -79,8 +72,13 @@ export function LandingPricing() {
           <div
             role="group"
             aria-label="Billing period"
-            className="mx-auto mt-8 flex w-fit rounded-full border border-border bg-surface-card p-1"
+            className="relative mx-auto mt-8 grid w-fit grid-cols-2 rounded-full border border-border bg-surface-card p-1"
           >
+            <span
+              aria-hidden="true"
+              data-side={annual ? 'right' : 'left'}
+              className="landing-toggle absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full bg-brand"
+            />
             {[
               { label: 'Monthly', value: false },
               { label: 'Annual, save 20%', value: true },
@@ -91,9 +89,9 @@ export function LandingPricing() {
                 aria-pressed={annual === option.value}
                 onClick={() => setAnnual(option.value)}
                 className={cn(
-                  'min-h-10 rounded-full px-5 text-sm font-semibold transition-colors',
+                  'relative min-h-11 rounded-full px-5 text-sm font-semibold transition-colors duration-200',
                   annual === option.value
-                    ? 'bg-brand text-brand-foreground'
+                    ? 'text-brand-foreground'
                     : 'text-ink-muted hover:text-ink-primary',
                 )}
               >
@@ -103,7 +101,7 @@ export function LandingPricing() {
           </div>
         </Reveal>
 
-        <Reveal stagger className="mt-12 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <Reveal stagger className="mt-12 grid gap-4 md:grid-cols-3">
           {PLANS.map((plan) => {
             const price =
               plan.monthlyPrice === null
@@ -116,19 +114,25 @@ export function LandingPricing() {
             return (
               <div
                 key={plan.name}
-                className="flex flex-col rounded-xl border border-border bg-surface-card p-6"
+                className="flex flex-col rounded-xl border border-border bg-surface-card p-6 md:p-5 lg:p-6"
               >
                 <h3 className="text-xl font-semibold">{plan.name}</h3>
-                <p className="mt-2 text-sm leading-6 text-ink-muted sm:min-h-12">{plan.blurb}</p>
+                <p className="mt-2 text-sm leading-6 text-ink-muted md:min-h-12 xl:min-h-0">
+                  {plan.blurb}
+                </p>
 
                 <p className="mt-5 flex items-baseline gap-2">
                   <span className="font-display text-4xl font-bold tracking-tight tabular-nums">
-                    {price === null ? 'Custom' : rupees(price)}
+                    {price === null ? 'Custom' : <Count value={price} prefix="₹" />}
                   </span>
-                  {price ? <span className="text-sm text-ink-muted">per host / month</span> : null}
+                  {price ? (
+                    <span className="whitespace-nowrap text-sm text-ink-muted md:text-xs lg:text-sm">
+                      per host / month
+                    </span>
+                  ) : null}
                 </p>
                 {/* Takes up a line even when empty, so the buttons in a row stay level. */}
-                <p className="mt-1 min-h-5 text-sm text-ink-muted max-sm:empty:hidden">
+                <p className="mt-1 min-h-5 text-sm text-ink-muted md:min-h-10 lg:min-h-5 max-md:empty:hidden">
                   {saving > 0
                     ? `Billed annually, saves ${rupees(saving)} a year`
                     : price
