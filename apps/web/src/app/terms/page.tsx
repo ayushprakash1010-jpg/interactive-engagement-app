@@ -45,7 +45,7 @@ export default function TermsOfServicePage() {
       <section className="mb-8">
         <h2 className="text-xl font-semibold mb-4">4. Intellectual Property</h2>
         <p className="mb-4">
-          All content and materials available on Pulse, including but notğimiz limited to text, graphics, website name, 
+          All content and materials available on Pulse, including but not limited to text, graphics, website name, 
           code, images, and logos are the intellectual property of Pulse and are protected by applicable copyright and trademark law.
         </p>
       </section>
