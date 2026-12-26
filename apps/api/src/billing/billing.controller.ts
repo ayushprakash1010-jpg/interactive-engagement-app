@@ -6,7 +6,7 @@
  *
  * Routes:
  *   GET /billing/entitlements   — what features can the current user's org use
- *   POST /billing/upgrade-mock  — dev/demo endpoint to simulate a plan upgrade
+ *   POST /billing/upgrade-mock  — local development only: simulates a plan upgrade
  *                                 without Stripe. Replace with Stripe webhook handler
  *                                 when payment is integrated.
  */
@@ -14,6 +14,7 @@ import { Controller, Get, Post, Body, UseGuards, BadRequestException } from '@ne
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CurrentUser } from '../auth/current-user.decorator';
 import type { AuthenticatedUser } from '../auth/jwt.strategy';
+import { DemoUpgradeGuard } from './demo-upgrade.guard';
 import { EntitlementService } from './entitlement.service';
 import { SubscriptionService } from './subscription.service';
 import { isValidPlanTier, type PlanTier } from './plan-config';
@@ -40,6 +41,8 @@ export class BillingController {
    * POST /billing/upgrade-mock
    *
    * Developer / demo endpoint. Simulates a plan upgrade without Stripe.
+   * DemoUpgradeGuard answers 404 outside local development, because this gives
+   * any signed-in user any plan for free.
    * When Stripe is integrated, replace this with the Stripe webhook handler
    * that calls SubscriptionService.assignPlanToOrg() on payment success.
    *
@@ -50,6 +53,7 @@ export class BillingController {
    *  4. Return fresh entitlements so the frontend can update without reload
    */
   @Post('upgrade-mock')
+  @UseGuards(DemoUpgradeGuard)
   async upgradeMock(
     @CurrentUser() user: AuthenticatedUser,
     @Body('plan') plan: string,

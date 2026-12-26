@@ -18,6 +18,7 @@ import {
   Crown,
   Star,
 } from 'lucide-react';
+import { SALES_EMAIL } from '@/lib/site';
 import { usePlan } from '@/lib/use-plan';
 import { UsageMeter } from '@/components/ui/usage-meter';
 import { cn } from '@/lib/utils';
@@ -113,6 +114,18 @@ const FEATURE_ROWS = [
   { key: 'customBranding', label: 'Custom branding', icon: Palette },
   { key: 'prioritySupport', label: 'Priority support', icon: HeadphonesIcon },
 ] as const;
+
+/**
+ * There is no payment provider yet. The API only accepts the demo upgrade in
+ * local development, so every deployed build asks for a plan change by email.
+ */
+const DEMO_UPGRADES = process.env.NODE_ENV === 'development';
+
+function planChangeHref(planName: string, period: string) {
+  const subject = `Pulse plan change: ${planName}`;
+  const body = `Hi, please move my workspace to the ${planName} plan${period}.\n\nWorkspace name:\nAccount email:`;
+  return `mailto:${SALES_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
 
 // ── Component ────────────────────────────────────────────────────────────────
 
@@ -223,6 +236,7 @@ export default function BillingPage() {
             const isCurrent = currentPlan === plan.key;
             const price = billing === 'annual' ? plan.price.annual : plan.price.monthly;
             const Icon = plan.icon;
+            const changeLabel = `${currentPlan === 'free' ? 'Upgrade' : 'Switch'} to ${plan.name}`;
 
             return (
               <div
@@ -324,6 +338,16 @@ export default function BillingPage() {
                     >
                       Contact Sales
                     </a>
+                  ) : !DEMO_UPGRADES ? (
+                    <a
+                      href={planChangeHref(plan.name, price ? ` (${billing} billing)` : '')}
+                      className={cn(
+                        'block w-full py-2.5 rounded-xl text-center text-sm font-semibold text-white transition-all',
+                        `bg-gradient-to-r ${plan.gradient} hover:opacity-90 hover:scale-[1.01] shadow-lg`,
+                      )}
+                    >
+                      {changeLabel}
+                    </a>
                   ) : (
                     <button
                       className={cn(
@@ -334,7 +358,7 @@ export default function BillingPage() {
                       disabled={upgrading !== null}
                       onClick={() => handleUpgrade(plan.key)}
                     >
-                      {upgrading === plan.key ? 'Upgrading…' : `Upgrade to ${plan.name}`}
+                      {upgrading === plan.key ? 'Upgrading…' : changeLabel}
                     </button>
                   )}
                 </div>
@@ -342,6 +366,16 @@ export default function BillingPage() {
             );
           })}
         </div>
+
+        {!DEMO_UPGRADES && (
+          <p className="text-center text-sm text-ink-muted">
+            We don&apos;t take online payments yet. The buttons above open an email to{' '}
+            <a href={`mailto:${SALES_EMAIL}`} className="text-brand hover:underline">
+              {SALES_EMAIL}
+            </a>
+            , and we change your plan from there.
+          </p>
+        )}
 
         {/* ── Full Feature Comparison Table ────────────────────────────────── */}
         <div className="space-y-4">
