@@ -36,7 +36,7 @@ export const VIEWS: readonly View[] = [
   },
   {
     id: 'daniel',
-    name: 'Daniel',
+    name: 'Ayush',
     role: 'Host',
     beats: [
       {
