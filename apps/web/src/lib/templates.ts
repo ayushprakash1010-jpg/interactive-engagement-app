@@ -22,4 +22,13 @@ export interface EventTemplate {
   suggestedFlow?: { time: string, description: string }[];
 }
 
-export const EVENT_TEMPLATES: EventTemplate[] = ALL_TEMPLATES;
+/** Generated filler, such as "Meetings Template 1", with questions like "Question 1?". */
+const FILLER_NAME = / Template \d+$/;
+
+/**
+ * The templates hosts can pick. Filler stays in templates-data but is not shown:
+ * give one a real name and real activities and it appears by itself.
+ */
+export const EVENT_TEMPLATES: EventTemplate[] = ALL_TEMPLATES.filter(
+  (template) => !FILLER_NAME.test(template.name),
+);
