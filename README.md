@@ -1,11 +1,26 @@
-# Interactive Engagement Platform (IEP)
+# Pulse
 
-Real-time polling, Q&A, quiz, word cloud, and feedback platform for meetings, webinars,
-classrooms, and corporate events (a Slido/Mentimeter-class product).
+Live polls, quizzes, word clouds and Q&A for meetings, classrooms and events. People join from
+their phones with a code, without an account, and the results appear on the big screen as they
+answer.
 
-This is the **Phase 0 / Sprint 0** foundation: a Turborepo monorepo with both apps booting,
-shared types, linting, Docker, and CI. Business features land in later sprints (see
-[`project-plan/plan.md`](project-plan/plan.md)).
+**[Try it at questliv.com](https://questliv.com)**
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme:dark)" srcset="docs/images/pulse-narrow-dark.svg">
+  <source media="(max-width: 640px)" srcset="docs/images/pulse-narrow-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pulse-dark.svg">
+  <img src="docs/images/pulse-light.svg" width="100%" alt="An audience seated in a fan. Votes leave the seats in bursts and meet at one point, which waits 250 milliseconds and then sends a single update to the screen, where three poll bars grow.">
+</picture>
+
+- **It runs where the meeting is.** Inside Zoom, Microsoft Teams and Google Meet, and beside
+  PowerPoint and Google Slides.
+- **It stays calm when a whole room votes.** The server waits for a pause of 250 milliseconds and
+  then sends one update, not one for every vote.
+- **The host stays in control.** Audience questions can wait for the host's approval before
+  anyone else sees them.
+
+In the code, Pulse goes by its working name, IEP (Interactive Engagement Platform).
 
 ## Stack
 
@@ -13,7 +28,7 @@ shared types, linting, Docker, and CI. Business features land in later sprints (
 - **apps/api** — NestJS + Mongoose (MongoDB) + Socket.IO gateway with the Redis adapter
 - **packages/types** — shared Zod schemas + inferred TypeScript types (`@iep/types`)
 - **packages/config** — shared ESLint, Prettier, and tsconfig bases (`@iep/config`)
-- Auth: **Auth0** (hosts only; wired from Sprint 1)
+- Auth: **Auth0** (hosts only; guests join without an account)
 
 ## Prerequisites
 
@@ -41,8 +56,8 @@ with Docker:
 docker compose up
 ```
 
-This brings up four services: `web`, `api`, `mongo`, and `redis`. The web app's home page
-performs a server-side fetch of the API's `/health` endpoint and renders Mongo + Redis status.
+This brings up four services: `web`, `api`, `mongo`, and `redis`. The API's `/health` endpoint
+reports whether MongoDB and Redis are reachable.
 
 ## Scripts (run from the repo root, delegated via Turborepo)
 
