@@ -480,22 +480,20 @@ function SurveySection({
         <button
           type="button"
           onClick={() => setView("aggregate")}
-          className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-            view === "aggregate"
-              ? "bg-background text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground"
-          }`}
+          className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${view === "aggregate"
+            ? "bg-background text-foreground shadow-sm"
+            : "text-muted-foreground hover:text-foreground"
+            }`}
         >
           Aggregate Results
         </button>
         <button
           type="button"
           onClick={() => setView("individual")}
-          className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-            view === "individual"
-              ? "bg-background text-foreground shadow-sm"
-              : "text-muted-foreground hover:text-foreground"
-          }`}
+          className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${view === "individual"
+            ? "bg-background text-foreground shadow-sm"
+            : "text-muted-foreground hover:text-foreground"
+            }`}
         >
           <Users className="h-3 w-3" />
           Individual Responses
@@ -849,12 +847,12 @@ Q&A: ${qaSummary}
           body: JSON.stringify({ data: analyticsData }),
         },
       );
-      
+
       setAiReport(result);
       if (typeof window !== "undefined") {
         sessionStorage.setItem(`ai-report-${id}`, JSON.stringify(result));
       }
-      
+
       notify({
         type: "ai-report-completed",
         description: "AI completed the comprehensive session report.",
@@ -952,7 +950,7 @@ Q&A: ${qaSummary}
                 <Button variant="outline" size="sm" className="gap-2 opacity-70 cursor-pointer">
                   <Download className="h-4 w-4" />
                   Export
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect width="11" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5 text-muted-foreground" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><rect width="11" height="11" x="3" y="11" rx="2" ry="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></svg>
                 </Button>
               </a>
             )}
@@ -991,7 +989,7 @@ Q&A: ${qaSummary}
                         cx="40" cy="40" r="32" fill="none"
                         stroke={
                           aiReport.engagementScore.score >= 75 ? "var(--data-3)" :
-                          aiReport.engagementScore.score >= 50 ? "var(--data-4)" : "var(--data-6)"
+                            aiReport.engagementScore.score >= 50 ? "var(--data-4)" : "var(--data-6)"
                         }
                         strokeWidth="8"
                         strokeLinecap="round"
